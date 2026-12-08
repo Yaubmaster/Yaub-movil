@@ -2,6 +2,8 @@
 
 Landing oficial de **Yaub Móvil**, el primer MVNO mexicano con un agente IA conversacional dentro de cada SIM.
 
+**Rediseño dic 2026:** `index.html` es la nueva landing (paleta lima/tinta, Geist, animaciones con GSAP desde cdnjs, Yaubie, equipo Vale/Chuy/Paty, planes Yaub Go/Star/Ultra con anual por default, formulario "Portarme aquí" que arma el mensaje para Yaubie en WhatsApp). Sigue usando `recarga.js` (recargas Conekta) y `herramientas.js` (cobertura por CP e IMEI) sin cambios.
+
 ## Estructura
 
 ```
