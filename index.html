@@ -1,718 +1,777 @@
 <!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yaub Móvil — Telefonía que conversa contigo</title>
-<meta name="description" content="Yaub Móvil: planes de 9, 36 y 70 GB con redes sociales ilimitadas desde $155/mes con descuento por nómina o pago anual. Hasta el triple de datos al portar tu número. Activa, porta y recarga por WhatsApp con Yaub Pal. Respaldados por Red Altán.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&display=swap">
-
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yaub Móvil · La telefonía que contesta</title>
+<meta name="description" content="Planes de 9, 36 y 70 GB con tu mismo número, redes sociales ilimitadas y Yaubie, el agente de IA que te activa, porta y recarga por WhatsApp. Sin filas.">
+<link rel="icon" href="assets/favicon-180.png">
+<meta property="og:title" content="Yaub Móvil · La telefonía que contesta">
+<meta property="og:description" content="36 GB, redes ilimitadas y tu mismo número. Te portas por chat con Yaubie, sin filas.">
+<meta property="og:image" content="https://yaubmovil.mx/assets/yaubmovil-logo-negro.png">
+<meta property="og:url" content="https://yaubmovil.mx/">
+<meta name="theme-color" content="#14141A"><link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#F7F8FB; --surface:#FFFFFF; --ink:#14141F; --ink-2:rgba(20,20,31,0.64); --ink-3:rgba(20,20,31,0.42);
-  --line:rgba(20,20,31,0.08); --cyan:#0891B2; --cyan-b:#22D3EE; --violet:#7C3AED; --lime:#65A30D;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --font:"Geist","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-a{color:var(--cyan);text-decoration:none;}
-a:hover{color:var(--violet);}
-/* aurora bg */
-.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-.aurora .blob{position:absolute;border-radius:50%;}
-.aurora .b1{width:70vmax;height:70vmax;left:-24vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(34,211,238,0.14),transparent 70%);animation:brA 9s ease-in-out infinite;}
-.aurora .b2{width:76vmax;height:76vmax;right:-30vmax;top:20vmax;background:radial-gradient(closest-side,rgba(124,58,237,0.10),transparent 70%);animation:brB 12s ease-in-out infinite;}
-@keyframes brA{0%,100%{opacity:.7;transform:scale(1);}50%{opacity:1;transform:scale(1.1) translate(2vmax,1vmax);}}
-@keyframes brB{0%,100%{opacity:.6;transform:scale(1.06);}50%{opacity:1;transform:scale(1) translate(-2vmax,-1vmax);}}
-main{position:relative;z-index:1;}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
-/* reveal */
-[data-r]{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--r,0)*90ms);}
-[data-r].in{opacity:1;transform:none;}
+/* VOICE: directo, mexicano, seguro. Cifras gigantes, titulares cortos.
+   IDEA: una red viva — la señal sale de Yaubie y contesta mientras haces scroll.
+   PICTURE: Yaubie flotando al centro con anillos de señal, chats y los tres compas (Vale, Chuy, Paty) orbitando.
+   COLOUR and TYPE: tinta #14141A de golpe, lima #C8F56A protagonista, lavanda para tarjetas; violeta solo burbuja de Yaubie; rojo solo tachados. Geist 900/800 + 300.
+   LAYOUT: hero 100vh → marquee → historia fija (teléfono que contesta al scrollear) → compas → planes → calculadora → ahorro 13× → Pregúntale a Yaubie → empresas → herramientas → app → cierre. */
+:root{color-scheme:light dark;
+--lima:#C8F56A;--lima2:#B6E84E;--tinta:#14141A;--tinta2:#1D1D25;--lav:#F1EFF5;--gris:#5A5666;--vio:#7C3AED;--rojo:#E5484D;
+--bg:light-dark(#FFFFFF,#0D0D11);--ink:light-dark(#14141A,#F4F3F7);--soft:light-dark(#5A5666,#A9A4B6);
+--card:light-dark(#FFFFFF,#18181F);--panel:light-dark(#F1EFF5,#141419);--line:light-dark(#E4E1EA,#2A2A33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.035em;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,5.4vw,72px)}h3{font-size:22px;letter-spacing:-.02em}
+p{margin:0}b,strong{font-weight:800}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(60px,7vw,112px) max(5vw,18px);position:relative}
+.dark{background:var(--tinta);color:#fff}.dark .lede{color:#C9C5D3}
+.lede{color:var(--soft);font-size:clamp(17px,1.5vw,20px);max-width:56ch;margin-top:18px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--soft);margin-bottom:18px}
+.dark .kick{color:#C9C5D3}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 0 var(--lima);animation:beat 2s infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lima) 70%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 62%,var(--lima) 62%);padding:0 .08em}
+.dark .hl,.hl-d{background:none;color:var(--lima)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:800 16px Geist,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,box-shadow .3s;will-change:transform;white-space:nowrap}
+.btn:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.b-lima{background:var(--lima);color:var(--tinta);box-shadow:0 10px 40px -10px color-mix(in srgb,var(--lima) 70%,transparent)}
+.b-lima:hover{background:var(--lima2);box-shadow:0 14px 50px -8px color-mix(in srgb,var(--lima) 90%,transparent)}
+.b-ghost{background:transparent;color:inherit;border-color:currentColor}.b-ghost:hover{background:#fff;color:var(--tinta);border-color:#fff}
+.b-ink{background:var(--ink);color:var(--bg)}
+svg.ic{width:20px;height:20px;flex:none}
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(247,248,251,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-.navin{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px;}
-.navin img{height:34px;width:auto;}
-.navin .wm{font-weight:800;font-size:19px;letter-spacing:-0.02em;}
-.navin .wm em{font-style:normal;font-weight:400;color:var(--cyan);}
-.nav-cta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s;}
-.nav-cta:hover{color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,20,31,0.22);}
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s,transform .4s}
+.nav.solid{background:color-mix(in srgb,var(--tinta) 80%,transparent);backdrop-filter:blur(18px) saturate(1.4)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,18px);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{height:44px;width:auto}
+footer .brand img{height:52px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;font-weight:400}
+.nav ul a{text-decoration:none;opacity:.75;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* progress */
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--lima);width:0;z-index:60;transform-origin:left}
 /* hero */
-.hero{padding:clamp(44px,7vh,84px) 0 clamp(28px,4vh,48px);position:relative;}
-.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;}
-.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 18px;border-radius:999px;background:rgba(132,204,22,0.14);border:1px solid rgba(101,163,13,0.4);color:var(--lime);font-weight:700;font-size:14px;}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(132,204,22,.5);animation:pulse 2.2s ease-out infinite;}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(132,204,22,.5);}70%{box-shadow:0 0 0 11px rgba(132,204,22,0);}100%{box-shadow:0 0 0 0 rgba(132,204,22,0);}}
-.hero h1{font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1.04;letter-spacing:-0.025em;margin:18px 0 14px;text-wrap:balance;}
-.hero h1 .cy{color:var(--cyan);}
-.hero .sub{font-size:clamp(16px,1.5vw,19px);color:var(--ink-2);line-height:1.55;max-width:48ch;text-wrap:pretty;}
-.cta-row{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding:16px 26px;border-radius:16px;border:none;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease);letter-spacing:-0.01em;}
-.btn svg{width:20px;height:20px;flex:none;}
-.btn:hover{transform:translateY(-3px);}
-.btn-solo{background:linear-gradient(120deg,var(--cyan),var(--cyan-b));color:#fff;box-shadow:0 14px 32px rgba(8,145,178,0.30);}
-.btn-solo:hover{color:#fff;box-shadow:0 20px 40px rgba(8,145,178,0.38);}
-.btn-nom{background:var(--ink);color:#fff;box-shadow:0 14px 32px rgba(20,20,31,0.20);}
-.btn-nom:hover{color:#fff;box-shadow:0 20px 40px rgba(20,20,31,0.28);}
-.altan{display:flex;align-items:center;gap:10px;margin-top:26px;color:var(--ink-3);font-size:14px;font-weight:600;}
-.altan b{color:var(--ink-2);}
-/* hero visual */
-.hero-vis{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px;}
-.hero-vis .ring{position:absolute;width:340px;height:340px;border-radius:50%;border:1.5px dashed rgba(8,145,178,0.28);animation:spin 26s linear infinite;}
-.hero-vis .ring.r2{width:440px;height:440px;border-color:rgba(124,58,237,0.16);animation-duration:40s;animation-direction:reverse;}
-@keyframes spin{to{transform:rotate(360deg);}}
-.hero-vis .yaubie{width:min(250px,52%);height:auto;animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 24px 40px rgba(20,20,31,0.16));}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-16px) rotate(2deg);}}
-.chip{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 12px 28px rgba(20,20,31,0.10);display:flex;align-items:center;gap:8px;white-space:nowrap;animation:floaty 7s ease-in-out infinite;}
-.chip .em{color:var(--cyan);}
-.chip.c1{top:8%;left:2%;animation-delay:.8s;}
-.chip.c2{bottom:14%;right:8%;animation-delay:1.6s;}
-.chip.c3{top:20%;right:6%;animation-delay:2.4s;}
-/* sections */
-section{padding:clamp(36px,6vh,64px) 0;}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;}
-h2{font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-0.02em;line-height:1.08;margin-bottom:10px;text-wrap:balance;}
-.lead{color:var(--ink-2);font-size:clamp(15px,1.3vw,17px);max-width:60ch;text-wrap:pretty;}
-/* plans */
-.plans{display:grid;grid-template-columns:1.2fr 1.2fr 0.9fr 0.9fr;gap:18px;margin-top:30px;align-items:stretch;}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 36px rgba(20,20,31,0.05);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;position:relative;}
-.plan:hover{transform:translateY(-6px);border-color:rgba(8,145,178,0.35);box-shadow:0 22px 48px rgba(20,20,31,0.10);}
-.plan .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);}
-.plan .price{display:flex;align-items:baseline;gap:6px;margin:2px 0;}
-.plan .price .n{font-size:clamp(34px,3.4vw,46px);font-weight:800;letter-spacing:-0.03em;}
-.plan .price small{font-size:14px;font-weight:600;color:var(--ink-3);}
-.plan .gb{font-size:16px;font-weight:700;color:var(--cyan);}
-.plan ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:4px;}
-.plan ul li{font-size:13.5px;color:var(--ink-2);display:flex;gap:8px;}
-.plan ul li::before{content:"✓";color:var(--lime);font-weight:800;flex:none;}
-.plan .go{margin-top:auto;padding-top:14px;}
-.plan .go a{display:block;text-align:center;font-weight:800;font-size:14px;padding:12px;border-radius:12px;background:rgba(8,145,178,0.09);color:var(--cyan);transition:background .3s,color .3s;}
-.plan .go a:hover{background:var(--cyan);color:#fff;}
-.plan.star{border:2px solid var(--cyan);background:linear-gradient(180deg,rgba(34,211,238,0.06),var(--surface) 45%);}
-.plan.star .ribbon{position:absolute;top:-13px;left:22px;background:linear-gradient(120deg,var(--cyan),var(--cyan-b));color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;box-shadow:0 8px 18px rgba(8,145,178,0.35);}
-.plan.star .go a{background:var(--cyan);color:#fff;}
-.plan.star .go a:hover{background:var(--ink);}
+.hero{min-height:100svh;background:radial-gradient(1200px 700px at 70% 60%,#23233A 0%,var(--tinta) 60%);color:#fff;overflow:hidden;display:grid;align-items:center;padding-top:110px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;width:100%;position:relative;z-index:2}
+.hero h1{font-size:clamp(54px,7.6vw,112px);font-weight:900;letter-spacing:-.055em;line-height:.92}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block}
+.hero h1 .c{color:var(--lima)}
+.hero .lede{color:#C9C5D3}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trust{display:flex;align-items:center;gap:14px;margin-top:40px;font-size:14px;color:#A9A4B6}
+.faces{display:flex}.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--tinta);margin-left:-10px}.faces img:first-child{margin-left:0}
+.trust b{color:#fff}
+/* orb */
+.orb{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:center}
+.rings{position:absolute;inset:0}
+.rings span{position:absolute;inset:0;margin:auto;border-radius:50%;border:1.5px solid var(--lima);opacity:0;animation:ring 4s cubic-bezier(.2,.6,.3,1) infinite}
+.rings span:nth-child(2){animation-delay:1.33s}.rings span:nth-child(3){animation-delay:2.66s}
+@keyframes ring{0%{transform:scale(.25);opacity:.8}100%{transform:scale(1.05);opacity:0}}
+.glow{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--lima) 45%,transparent),transparent 70%);filter:blur(30px)}
+.yaubie{position:absolute;left:50%;top:50%;width:52%;transform:translate(-50%,-50%);filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -18px;rotate:2deg}}
+.fl{position:absolute;z-index:3}
+.bub{background:#fff;color:var(--tinta);border-radius:20px;padding:12px 16px;font-size:14px;line-height:1.35;box-shadow:0 20px 50px -15px rgba(0,0,0,.6);max-width:230px}
+.bub.y{background:var(--vio);color:#fff;border-bottom-left-radius:6px}
+.bub.u{border-bottom-right-radius:6px}
+.bub small{display:block;font-size:11px;opacity:.65;margin-bottom:2px;font-weight:500}
+.pcard{width:116px;border-radius:22px;overflow:hidden;border:3px solid var(--lima);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:var(--lima)}
+.pcard img{aspect-ratio:4/5;object-fit:cover;object-position:center 25%;width:100%}
+.pcard span{display:block;font-size:12px;font-weight:800;color:var(--tinta);padding:5px 10px}
+.stat{background:var(--lima);color:var(--tinta);border-radius:20px;padding:12px 16px;box-shadow:0 20px 50px -15px rgba(0,0,0,.6)}
+.stat b{display:block;font-size:30px;letter-spacing:-.04em;line-height:1}.stat span{font-size:12px;font-weight:500}
+.x-sh{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:12px;color:#8E89A0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.x-sh i{width:22px;height:36px;border:1.5px solid #8E89A0;border-radius:12px;position:relative}
+.x-sh i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--lima);translate:-50% 0;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
 /* marquee */
-.mq-band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;}
-.mq-label{text-align:center;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px;}
-.mq{display:flex;width:max-content;animation:mq 22s linear infinite;}
-.mq:hover{animation-play-state:paused;}
-@keyframes mq{to{transform:translateX(-50%);}}
-.mq .co{display:flex;align-items:center;gap:12px;padding:0 34px;font-weight:800;font-size:17px;color:var(--ink-2);white-space:nowrap;}
-.mq .co img{height:34px;width:auto;}
-.mq .co.soon{color:var(--ink-3);font-weight:600;font-size:14px;border:1.5px dashed var(--line);border-radius:999px;padding:8px 22px;margin:0 22px;}
-/* tools: cobertura + recarga */
-/* auto-fit para que las 3 herramientas quepan en fila en desktop y se
-   reacomoden solas en tablet/móvil sin un breakpoint extra. */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(292px,1fr));gap:18px;margin-top:30px;}
-.tool{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 14px 36px rgba(20,20,31,0.05);}
-.tool h3{font-size:19px;font-weight:800;margin-bottom:6px;}
-.tool p{font-size:14px;color:var(--ink-2);margin-bottom:16px;}
-.field{display:flex;gap:10px;}
-.field input{flex:1;min-width:0;font-family:var(--font);font-size:15px;font-weight:600;padding:13px 16px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);outline:none;transition:border-color .3s;}
-.field input:focus{border-color:var(--cyan);}
-.field button{font-family:var(--font);font-weight:800;font-size:14px;padding:13px 20px;border-radius:13px;border:none;cursor:pointer;background:var(--cyan);color:#fff;transition:background .3s,transform .3s;}
-.field button:hover{background:var(--ink);transform:translateY(-2px);}
-/* app + footer */
-.appband{background:var(--ink);color:#fff;border-radius:26px;padding:clamp(28px,4vw,44px);display:flex;align-items:center;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden;}
-.appband::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,0.22),transparent 70%);top:-140px;right:-60px;}
-.appband h2{color:#fff;margin-bottom:6px;}
-.appband p{color:rgba(255,255,255,0.62);font-size:15px;max-width:44ch;}
-.appband .stores{margin-left:auto;display:flex;gap:12px;position:relative;z-index:1;}
-.store{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:13px 22px;border-radius:14px;transition:transform .3s var(--ease);}
-.store:hover{transform:translateY(-3px);color:var(--ink);}
-.store svg{width:20px;height:20px;}
-footer{padding:34px 0 44px;color:var(--ink-3);font-size:13px;}
-.foot-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
-.foot-in img{height:26px;width:auto;opacity:.9;}
-.foot-in .sp{margin-left:auto;display:flex;gap:18px;}
-/* wa float */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(37,211,102,0.4);transition:transform .3s var(--ease);}
-.wa-float:hover{transform:scale(1.1);}
-.wa-float svg{width:30px;height:30px;}
-@media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr;}
-  .hero-vis{min-height:280px;order:-1;}
-  .plans{grid-template-columns:1fr 1fr;}
-  .tools{grid-template-columns:1fr;}
-  .appband .stores{margin-left:0;}
+.mq{background:var(--lima);color:var(--tinta);overflow:hidden;padding:20px 0;border-block:1px solid var(--tinta)}
+.mq .t{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font-weight:800;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;white-space:nowrap}
+.mq .t span{display:flex;align-items:center;gap:48px}
+.mq .t span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--tinta)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* story (sticky) */
+.story .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.steps-txt .st{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.steps-txt .st.on{opacity:1}
+.st .num{font-size:15px;font-weight:500;color:var(--soft);margin-bottom:14px}
+.st .num b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lima);color:var(--tinta);margin-right:10px}
+.st h3{font-size:clamp(32px,3.8vw,52px);letter-spacing:-.04em;line-height:1.02}
+.st p{color:var(--soft);margin-top:14px;max-width:44ch;font-size:18px}
+.stick{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.phone{width:min(360px,86vw);aspect-ratio:9/18.6;background:#0A0A0D;border-radius:52px;padding:12px;box-shadow:0 60px 120px -30px rgba(20,20,26,.55),inset 0 0 0 1.5px #34343F;position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;translate:-50% 0;width:96px;height:28px;background:#000;border-radius:20px;z-index:3}
+.screen{background:var(--lav);border-radius:42px;height:100%;overflow:hidden;display:flex;flex-direction:column;color:var(--tinta)}
+.chead{display:flex;align-items:center;gap:10px;padding:58px 16px 12px;background:#fff;border-bottom:1px solid #E4E1EA}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#E9DDFF,#C9B6FF);display:grid;place-items:center;overflow:hidden;flex:none}
+.av img{width:118%;max-width:none}
+.chead b{display:block;font-size:15px;line-height:1.2}.chead small{font-size:12px;color:#1f9d55;font-weight:500}
+.msgs{position:relative;flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4;overflow:hidden;justify-content:flex-end}
+.m{max-width:84%;padding:9px 12px;border-radius:18px;transition:opacity .4s,transform .4s cubic-bezier(.2,.8,.3,1)}
+.m.off{opacity:0;transform:translateY(14px) scale(.96);position:absolute;visibility:hidden}
+.m.y{background:var(--vio);color:#fff;border-bottom-left-radius:5px}
+.m.u{background:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.m.k{background:var(--tinta);color:#fff;padding:14px;border-radius:18px}
+.m.k big{display:block;font-size:34px;font-weight:800;color:var(--lima);letter-spacing:-.04em;line-height:1.05}
+.m.qr{background:#fff;display:flex;gap:12px;align-items:center}
+.m.qr svg{width:64px;height:64px;flex:none}
+.typing{display:inline-flex;gap:4px;padding:12px 14px;background:var(--vio);border-radius:18px 18px 18px 5px;width:max-content}
+.typing i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{opacity:1;transform:translateY(-3px)}}
+.cbar{display:flex;gap:8px;padding:10px 12px 22px;background:#fff}
+.cbar span{flex:1;border-radius:999px;background:var(--lav);padding:10px 14px;font-size:13px;color:#8E89A0}
+.cbar i{width:38px;height:38px;border-radius:50%;background:var(--lima);display:grid;place-items:center}
+/* compas */
+.compas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.cp{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:3/4;background:var(--lav);transform-style:preserve-3d;transition:transform .2s ease-out}
+.cp img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+.cp:hover img{transform:scale(1.06)}
+.cp .band2{position:absolute;inset:auto 14px 14px;background:var(--lima);color:var(--tinta);border-radius:22px;padding:16px 18px}
+.cp .band2 b{font-size:24px;letter-spacing:-.03em;display:block;line-height:1.1}
+.cp .band2 span{font-size:14px;font-weight:400}
+.cp .say{position:absolute;top:16px;left:16px;right:16px;opacity:0;transform:translateY(-8px);transition:.4s}
+.cp:hover .say,.cp:focus-within .say{opacity:1;transform:none}
+.ai-note{font-size:13px;color:var(--soft);margin-top:18px}
+/* plans */
+.phead{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap;position:relative}
+.seg button{position:relative;z-index:1;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:500 15px Geist,sans-serif;cursor:pointer;transition:color .25s}
+.seg button[aria-pressed=true]{color:#fff}
+.seg .pill{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:999px;background:var(--tinta);transition:left .35s cubic-bezier(.3,.9,.3,1),width .35s cubic-bezier(.3,.9,.3,1)}
+:root[data-theme=dark] .seg .pill{background:#2E2E3A}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg .pill{background:#2E2E3A}}
+.ctrls{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;align-items:stretch;perspective:1200px}
+.plan{background:var(--card);border-radius:32px;padding:32px;display:flex;flex-direction:column;border:1px solid var(--line);position:relative;transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d}
+.plan:hover{box-shadow:0 40px 80px -40px rgba(20,20,26,.35)}
+.plan.hot{background:var(--tinta);color:#fff;border-color:transparent;box-shadow:0 40px 90px -30px color-mix(in srgb,var(--lima) 45%,transparent)}
+.plan.hot::before{content:"";position:absolute;inset:-2px;border-radius:34px;padding:2px;background:conic-gradient(from var(--a,0deg),var(--lima),transparent 30%,transparent 70%,var(--lima));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.tag{position:absolute;top:-14px;left:32px;background:var(--lima);color:var(--tinta);font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px}
+.plan .gb{font-size:clamp(72px,7.4vw,104px);font-weight:900;letter-spacing:-.07em;line-height:.88;margin:22px 0 6px;font-variant-numeric:tabular-nums}
+.plan .gb small{font-size:30px;letter-spacing:-.02em;font-weight:800}
+.plan.hot .gb{color:var(--lima)}
+.plan .sub{color:var(--soft);font-size:15px}.plan.hot .sub,.plan.hot li,.plan.hot .per{color:#C9C5D3}
+.price{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px;flex-wrap:wrap}
+.price b{font-size:44px;letter-spacing:-.045em;white-space:nowrap}
+.price s{color:var(--rojo);font-weight:500;white-space:nowrap}
+.per{font-size:14px;color:var(--soft);min-height:22px}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:15px;color:var(--soft)}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--lima) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2314141A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{margin-top:auto}
+.plan:not(.hot) .btn{background:var(--ink);color:var(--bg)}
+.days{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px;align-items:center}
+.day{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.day b{font-size:24px;letter-spacing:-.03em;white-space:nowrap}.day span{color:var(--soft);font-size:15px}
+.fine{font-size:13px;color:var(--soft);margin-top:20px;max-width:110ch}
+.paymsg{margin-top:36px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:clamp(18px,1.8vw,24px)}
+.paymsg b{background:var(--lima);color:var(--tinta);padding:4px 14px;border-radius:999px;letter-spacing:-.02em}
+.paymsg span{color:var(--soft)}
+.plans{margin-top:28px}
+.more{display:none}
+.dots{display:none}
+details.fine{margin-top:22px}details.fine summary{min-height:44px;font-size:14px;font-weight:500;color:var(--soft)}details.fine summary::after{font-size:22px}details.fine p{font-size:13px;max-width:110ch}
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.calcbox{background:var(--tinta2);border-radius:36px;padding:clamp(26px,4vw,44px);border:1px solid #2C2C36}
+.calcbox label{display:flex;justify-content:space-between;font-size:15px;color:#C9C5D3;gap:12px}
+.calcbox label b{color:#fff;font-size:22px;letter-spacing:-.02em}
+input[type=range]{width:100%;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--lima) var(--p,40%),#33333E var(--p,40%));margin:18px 0 30px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--lima);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--lima)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.res div{background:#24242E;border-radius:22px;padding:18px}
+.res div.win{background:var(--lima);color:var(--tinta)}
+.res span{font-size:13px;opacity:.75;display:block}
+.res b{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.045em;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res small{display:block;font-size:13px;opacity:.75}
+.big13{font-size:clamp(120px,19vw,280px);font-weight:900;letter-spacing:-.08em;line-height:.8;color:var(--lima)}
+.race{display:grid;gap:16px;margin-top:48px}
+.lane{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:18px;align-items:center;font-size:15px}
+.lane .tr{height:18px;border-radius:99px;background:#2A2A34;overflow:hidden}
+.lane .tr i{display:block;height:100%;width:0;border-radius:99px;background:var(--rojo);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.lane.win .tr i{background:var(--lima)}
+.lane b{font-size:22px;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+/* ask */
+.ask{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.askbox{background:var(--panel);border-radius:36px;padding:18px;border:1px solid var(--line)}
+.askchat{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px 8px;font-size:15px;line-height:1.45;scroll-behavior:smooth}
+.askchat .m{max-width:86%}
+.askchat .m.u{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.arow{display:flex;gap:10px;align-items:flex-end}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 6px 6px;border-top:1px solid var(--line);margin-top:6px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Geist,sans-serif;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--lima);background:var(--lima);color:var(--tinta)}
+.askme{width:min(260px,60%);margin-top:28px;animation:float 6s ease-in-out infinite}
+/* porta modal */
+.pm{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+.pm[hidden]{display:none}
+.pm-bg{position:absolute;inset:0;background:rgba(10,10,14,.6);backdrop-filter:blur(6px)}
+.pm-card{position:relative;width:min(480px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);color:var(--ink);border-radius:32px;padding:28px;box-shadow:0 40px 100px -20px rgba(0,0,0,.6);animation:pmin .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pmin{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.pm-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:26px;cursor:pointer}
+.pm-head{display:flex;gap:12px;align-items:center;margin-bottom:18px;padding-right:40px}
+.pm-head h3{font-size:24px}.pm-head p{color:var(--soft);font-size:15px}
+.pm-seg{margin-bottom:14px;width:100%}.pm-seg button{flex:1}
+.fl2[hidden],[hidden].fl2{display:none!important}
+.fl2{display:grid;gap:6px;font-size:14px;font-weight:500;margin-bottom:14px}
+.fl2 input,.fl2 select{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px Geist,sans-serif;padding:0 14px;width:100%}
+.fl2 input:focus,.fl2 select:focus{border-color:var(--lima);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--lima) 35%,transparent)}
+.fl2 small{font-weight:300;color:var(--soft);font-size:13px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pm-tip{background:var(--panel);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--soft);margin-bottom:12px}
+.pm-err{color:var(--rojo);font-size:14px;min-height:20px;margin-bottom:6px}
+.pm-legal{font-size:12px;color:var(--soft);margin-top:12px;text-align:center}
+.pm-ok{text-align:center;padding:10px 0}.pm-ok p{color:var(--soft);margin-top:8px}
+/* widgets recarga.js / herramientas.js: mismas variables y piel Yaub */
+:root{--surface:var(--card);--ink-2:var(--soft);--ink-3:color-mix(in srgb,var(--soft) 70%,transparent);--cyan:light-dark(#14141A,#C8F56A);--cyan-b:var(--cyan);--font:Geist,system-ui,sans-serif}
+body .yr-pay{background:var(--lima)!important;color:var(--tinta)!important;box-shadow:0 10px 30px -10px color-mix(in srgb,var(--lima) 70%,transparent);border-radius:999px}
+body .yr-plan.is-sel{border-color:var(--lima);background:color-mix(in srgb,var(--lima) 14%,var(--bg))}
+body .yr-modal{border-radius:32px;font-family:Geist,system-ui,sans-serif}
+body .tool-out{border-radius:16px}
+.tool-out[hidden]{display:none!important}
+body .tool-out.is-ok{border-color:color-mix(in srgb,var(--lima) 70%,transparent);background:color-mix(in srgb,var(--lima) 16%,transparent)}
+.relink{font-weight:800;color:var(--lima);text-decoration:none}
+button.day{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;transition:border-color .2s,transform .2s}
+button.day:hover{border-color:var(--lima);transform:translateY(-2px)}
+.day .dgo{font-weight:800;color:var(--ink)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}.wa-float svg{width:30px;height:30px;color:#fff}
+/* biz */
+.biz .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.bizcard{background:var(--panel);border-radius:36px;padding:clamp(26px,4vw,48px)}
+.bizcard ol{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:20px;counter-reset:s}
+.bizcard li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.bizcard li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--tinta);color:var(--lima);display:grid;place-items:center;font-weight:800}
+.bizcard li span{color:var(--soft);display:block;font-size:15px}
+.offer{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:28px}
+.offer b{font-size:clamp(56px,6vw,84px);letter-spacing:-.06em;line-height:1}
+.offer s{color:var(--rojo);font-size:24px;font-weight:500}
+.partners{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center;font-size:14px;color:var(--soft)}
+.gab{height:40px;width:auto;filter:brightness(0)}:root[data-theme=dark] .gab{filter:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gab{filter:none}}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;color:var(--ink);font-size:15px}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.tool{background:var(--card);border-radius:32px;padding:30px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:transform .3s,border-color .3s}
+.tool:hover{transform:translateY(-6px);border-color:var(--lima)}
+.tool p{color:var(--soft);font-size:15px}
+.tool form{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.tool input{flex:1;min-height:54px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px Geist,sans-serif;padding:0 16px}
+.tool .btn{min-height:54px;padding:0 20px}
+.out{font-size:14px;min-height:20px;color:var(--soft)}.out a{font-weight:800}
+.ticon{width:52px;height:52px;border-radius:16px;background:var(--lima);display:grid;place-items:center;color:var(--tinta)}
+/* app */
+.app .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.appcard{background:var(--lima);color:var(--tinta);border-radius:36px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.appcard>div{background:#fff;border-radius:22px;padding:18px}
+.appcard b{display:block;font-size:36px;letter-spacing:-.045em;line-height:1}
+.appcard span{font-size:14px;color:var(--gris)}
+.appcard .wide{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--tinta);color:#fff;gap:14px}
+.appcard .wide span{color:#C9C5D3}
+.ring{width:96px;height:96px;flex:none}
+.meter{height:10px;border-radius:99px;background:#EAE7EF;margin-top:12px;overflow:hidden}.meter i{display:block;height:100%;width:62%;background:var(--tinta);border-radius:99px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-weight:800;font-size:19px;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:30px;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 0 20px;max-width:62ch}
+/* final */
+.final{background:var(--lima);color:var(--tinta);overflow:hidden;text-align:center}
+.final h2{font-size:clamp(52px,9vw,150px);font-weight:900;letter-spacing:-.06em;line-height:.9}
+.final .yb{width:min(240px,50vw);margin:0 auto 18px;animation:float 6s ease-in-out infinite}
+.final .lede{margin-inline:auto;color:var(--gris)}
+.final .ctas{justify-content:center}
+.final .rings span{border-color:var(--tinta);opacity:0}
+footer{background:var(--tinta);color:#A9A4B6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:44px max(5vw,18px);align-items:center}
+footer a{text-decoration:none;margin-right:20px}footer a:hover{color:#fff}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px)}
+.cursor{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,color-mix(in srgb,var(--lima) 14%,transparent),transparent 65%);translate:-50% -50%;left:-500px;top:-500px;mix-blend-mode:screen}
+@media(max-width:1000px){
+ .nav ul{display:none}.nav .wrap>.btn{margin-left:auto}
+ .hero .wrap,.story .grid,.calc,.ask,.biz .grid,.app .grid,.faq{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:100px}.orb{max-width:460px;margin-top:-10px}
+ .plans,.tools,.compas{grid-template-columns:minmax(0,1fr)}
+ .compas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px}
+ .cp{border-radius:24px}
+ .cp .say{display:none}
+ .days{grid-template-columns:minmax(0,1fr)}
+ .ctrls{align-items:flex-start}
+ .plans,.tools{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,18px));padding:26px max(5vw,18px) 8px;scrollbar-width:none;perspective:none}
+ .plans::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}
+ .plan,.tool{flex:0 0 min(82%,380px);scroll-snap-align:center}
+ .plan{padding:24px;cursor:pointer}
+ .plan .gb{font-size:72px;margin:14px 0 2px}
+ .price{margin:16px 0 2px}.price b{font-size:36px}
+ .plan:not(.open) ul{display:none}
+ .plan ul{margin:14px 0 18px}
+ .more{display:flex;align-items:center;gap:8px;background:none;border:0;padding:12px 0;min-height:44px;color:inherit;font:500 15px Geist,sans-serif;cursor:pointer;opacity:.75}
+ .more::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+ .plan.open .more::after{transform:rotate(-135deg)}
+ .plan .btn{margin-top:8px}
+ .dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+ .dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+ .dots i.on{width:26px;background:var(--ink)}
+ .days{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .days h3{grid-column:1/-1}
+ .day{flex-direction:column;align-items:flex-start;padding:16px;gap:4px}
+ .day b{font-size:20px}
+ .story .grid{display:flex;flex-direction:column}
+ .stick{order:-1;height:auto;position:relative;padding:28px 0 8px}
+ .story .phone{width:min(300px,80vw)}
+ .steps-txt .st{min-height:0;opacity:1;padding:26px 0}
 }
-@media (max-width:560px){.plans{grid-template-columns:1fr}.cta-row .btn{width:100%;justify-content:center;}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}[data-r]{opacity:1;transform:none;}}
-/* ============================================================
-   Ajustes sobre la referencia: tamaño del ícono del CTA de nav,
-   padding lateral del hero en móvil (el shorthand de .hero lo
-   dejaba en 0), logo Altán inline, logo Gabssa (asset blanco del
-   repo) a tinta sobre la banda blanca del carrusel.
-   ============================================================ */
-.nav-cta svg{width:18px;height:18px;flex:none;}
-.hero.wrap{padding-left:24px;padding-right:24px;}
-/* ============================================================
-   Fix del vaivén lateral en móvil. Dos causas reales:
-   1) .tools{grid-template-columns:1fr} (breakpoint ≤900) deja el
-      mínimo del track en auto, y el min-content del input de los
-      formularios (~250px + botón) infla la tarjeta a ~430px en un
-      viewport de 390 → minmax(0,1fr) lo permite encoger.
-   2) Los anillos del hero (340/440px fijos, position:absolute)
-      sobresalen del viewport → se acotan con vw en móvil.
-   html{overflow-x:clip} de red de seguridad: body{overflow-x:hidden}
-   solo no evita el paneo lateral en móvil.
-   ============================================================ */
-html{overflow-x:clip;}
-@media (max-width:900px){
-  .tools{grid-template-columns:minmax(0,1fr);}
-  .hero-vis .ring{width:min(340px,84vw);height:min(340px,84vw);}
-  .hero-vis .ring.r2{width:min(440px,96vw);height:min(440px,96vw);}
-  .navin .wm{white-space:nowrap;}
-  .nav-cta{white-space:nowrap;}
+@media(max-width:600px){
+ .ctas .btn{flex:1 1 100%}
+ .compas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding:4px 18px 12px;scrollbar-width:none}
+ .compas::-webkit-scrollbar{display:none}
+ .cp{flex:0 0 76%;aspect-ratio:4/5;scroll-snap-align:center}
+ .askme{display:none}
+ .askchat{height:300px}
+ .fl.hide-s{display:none}
+ .pcard{width:88px}
+ .bub{font-size:12px;max-width:170px;padding:9px 12px}
+ .lane{grid-template-columns:minmax(0,1fr) auto}.lane .tr{grid-column:1/-1;grid-row:2}
+ .res{grid-template-columns:minmax(0,1fr)}
+ .askchat{height:340px}
+ .brand img{height:36px}
 }
-@media (max-width:560px){
-  .nav-cta{font-size:13px;padding:9px 14px;}
-}
-/* respiro entre módulos: ni muy pegado ni demasiado scroll.
-   Nota: section.wrap para ganarle a .wrap{padding:0 24px}, que por
-   especificidad anulaba el padding vertical de section en la
-   referencia (por eso los módulos quedaban pegados). */
-section.wrap{padding-top:clamp(48px,6.5vh,72px);padding-bottom:clamp(48px,6.5vh,72px);}
-.hero{padding-bottom:clamp(40px,5.5vh,60px);}
-.plans{gap:22px;}
-.tools{gap:22px;}
-.mq-band{padding:28px 0;}
-.mq-label{margin-bottom:20px;}
-.btn-rec{background:var(--surface);color:var(--cyan);border:1.5px solid rgba(8,145,178,0.35);box-shadow:0 14px 32px rgba(20,20,31,0.08);}
-.btn-rec:hover{color:#fff;background:var(--cyan);border-color:var(--cyan);box-shadow:0 20px 40px rgba(8,145,178,0.30);}
-.altan img{height:24px;width:auto;}
-.mq .co img{filter:brightness(0);opacity:.8;height:44px;}
-/* ============================================================
-   Sección "¿Sigues pagando por recarga?" (comparativa genérica,
-   sin marcas) + banda de redes sociales ilimitadas.
-   ============================================================ */
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px;align-items:stretch;}
-.vs-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:6px;box-shadow:0 14px 36px rgba(20,20,31,0.05);position:relative;}
-.vs-card .who{font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px;}
-.vs-card .who img{height:28px;width:auto;}
-.vs-card .line{font-size:15px;color:var(--ink-2);}
-.vs-card .line b{color:var(--ink);font-size:19px;font-weight:800;}
-.vs-card .big{font-size:clamp(42px,4.8vw,58px);font-weight:800;letter-spacing:-0.03em;line-height:1;margin-top:6px;}
-.vs-card .big small{font-size:20px;font-weight:800;color:var(--ink-3);letter-spacing:0;}
-.vs-card .big.cy{color:var(--cyan);}
-.vs-card .big.cy small{color:var(--cyan);}
-.vs-card .cap{font-size:13.5px;color:var(--ink-3);font-weight:600;}
-.vs-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px;}
-.vs-card ul li{font-size:14px;color:var(--ink-2);display:flex;gap:9px;}
-.vs-card.bad ul li::before{content:"✕";color:#DC2626;font-weight:800;flex:none;}
-.vs-card.good{border:2px solid var(--cyan);background:linear-gradient(180deg,rgba(34,211,238,0.06),var(--surface) 45%);}
-.vs-card.good ul li::before{content:"✓";color:var(--lime);font-weight:800;flex:none;}
-.vs-card.good .badge2{position:absolute;top:-13px;right:22px;background:linear-gradient(120deg,var(--cyan),var(--cyan-b));color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;box-shadow:0 8px 18px rgba(8,145,178,0.35);}
-.rs-band{margin-top:24px;background:linear-gradient(120deg,var(--cyan),var(--cyan-b));border-radius:22px;padding:24px 28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;color:#fff;box-shadow:0 14px 36px rgba(8,145,178,0.25);}
-.rs-band .t small{display:block;font-weight:700;font-size:13px;opacity:.9;margin-bottom:2px;}
-.rs-band .t b{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.08;letter-spacing:-0.01em;}
-.rs-icons{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;}
-.rs-icons .ic{width:48px;height:48px;border-radius:13px;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(20,20,31,0.12);}
-.rs-icons .ic svg{width:26px;height:26px;}
-.rs-icons .ic.wa{background:#25D366;}
-.rs-icons .ic.sc{background:#FFFC00;}
-@media (max-width:900px){
-  .vs{grid-template-columns:1fr;gap:32px;}
-  .rs-icons{margin-left:0;}
-}
-/* ============================================================
-   Planes mensuales: 3 niveles ($199/$349/$449 al público) con dos
-   switches que reescriben precio y GB sin recargar la página:
-     · pago  → mensual (precio público) | anual (queda al precio de nómina)
-     · línea → portabilidad (×3 de datos; ×2 en Máximo) | línea nueva
-   La rejilla de planes se declara con .plans-3 / .plans-2 para no
-   depender del 1.2fr 1.2fr 0.9fr 0.9fr de la referencia (que asumía
-   dos mensuales + dos prepagos en una sola fila).
-   ============================================================ */
-.plans.plans-3{grid-template-columns:repeat(3,minmax(0,1fr));}
-.plans.plans-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px;}
-@media (max-width:900px){
-  .plans.plans-3,.plans.plans-2{grid-template-columns:repeat(2,minmax(0,1fr));}
-}
-@media (max-width:640px){
-  .plans.plans-3,.plans.plans-2{grid-template-columns:minmax(0,1fr);}
-}
-.plan-switches{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;}
-.switch{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;box-shadow:0 10px 24px rgba(20,20,31,0.05);max-width:100%;flex-wrap:wrap;}
-.switch button{font-family:var(--font);font-size:13.5px;font-weight:700;color:var(--ink-2);background:none;border:none;cursor:pointer;padding:10px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s;}
-.switch button:hover{color:var(--ink);}
-.switch button.on{background:var(--ink);color:#fff;}
-.switch button .pill{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(101,163,13,0.16);color:var(--lime);}
-.switch button.on .pill{background:rgba(255,255,255,0.18);color:#fff;}
-.plan .price-note{font-size:12.5px;font-weight:600;color:var(--ink-3);line-height:1.45;}
-.plan .price-note b{color:var(--ink-2);}
-.plan .gb-cap{font-size:12.5px;font-weight:700;color:var(--ink-3);line-height:1.4;margin-top:-4px;}
-.plan .price .n.sm{font-size:clamp(30px,3vw,40px);}
-/* Precio de lista tachado al pasar a pago anual. Vive siempre en el DOM
-   (vacío en modo mensual, así no ocupa ancho) y la línea se dibuja con un
-   ::after que va de width:0 a 100%: tachar "en vivo" explica el descuento
-   mejor que sustituir el número de golpe. */
-/* "Desde" solo acompaña al precio grande cuando el grande ES el más
-   barato (modo anual, que es el que abre por default). En pago mensual
-   el número grande es el de lista, así que la etiqueta se oculta y el
-   precio bajo se sigue anunciando en la nota. */
-.plan .price .from{display:none;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);align-self:center;}
-.plan.is-anual .price .from{display:inline-block;}
-/* La línea cruza abajo del centro (top:64%) y es delgada a propósito:
-   partiendo los dígitos por la mitad, "$199" se leía "$100" — el 9
-   tachado a media altura pierde el trazo que lo distingue del 0.
-   El número va en peso 700 y en gris medio, no en el gris más claro,
-   porque tachado y descolorido se volvía ilegible. */
-.plan .price .was{position:relative;font-size:clamp(17px,1.7vw,22px);font-weight:700;letter-spacing:0;color:rgba(20,20,31,0.50);text-decoration:none;opacity:0;transform:translateY(3px);transition:opacity .3s var(--ease),transform .3s var(--ease);}
-.plan .price .was::after{content:"";position:absolute;left:-3px;top:60%;width:0;height:1.8px;border-radius:2px;background:rgba(220,38,38,0.85);transition:width .45s var(--ease) .15s;}
-.plan.is-anual .price .was{opacity:1;transform:none;}
-.plan.is-anual .price .was::after{width:calc(100% + 6px);}
-@media (prefers-reduced-motion:reduce){
-  .plan.is-anual .price .was{opacity:1;transform:none;}
-  .plan.is-anual .price .was::after{width:calc(100% + 6px);}
-}
-/* Jerarquía de la tarjeta: manda lo que te llevas (GB y beneficios),
-   no lo que pagas. Los GB son el titular, el precio baja al pie —
-   pegado al CTA, que es donde se decide— en cuerpo chico. */
-.plan .gb-big{display:flex;align-items:baseline;gap:9px;color:var(--cyan);line-height:.92;margin-top:2px;}
-.plan .gb-big b{font-size:clamp(48px,5.2vw,66px);font-weight:800;letter-spacing:-0.045em;}
-.plan .gb-big span{font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-0.02em;}
-.plan .gb-sub{font-size:16px;font-weight:700;color:var(--ink-2);margin-top:-2px;}
-.plan .gb-sub b{color:var(--ink);font-weight:800;}
-.plan[data-plan] ul li{font-size:15px;color:var(--ink);font-weight:600;}
-.plan[data-plan] .perk{font-size:13.5px;}
-/* El precio y su nota se van al pie: margin-top:auto en el precio (y no
-   en .go, que es donde lo tienen las tarjetas de prepago) empuja el
-   bloque completo precio + nota + CTA hacia abajo y deja las tarjetas
-   alineadas entre sí aunque tengan distinto número de viñetas. */
-.plan[data-plan] .price{margin-top:auto;padding-top:16px;align-items:baseline;flex-wrap:wrap;gap:7px;}
-.plan[data-plan] .go{margin-top:0;padding-top:12px;}
-.plan .price .n.sm{font-size:clamp(26px,2.3vw,32px);}
-.plan .price small{font-size:13px;}
-.plan .price .was{font-size:clamp(15px,1.4vw,18px);}
-.plan .price .from{font-size:10px;}
-/* Énfasis en el costo por GB: es el argumento que separa a los tres
-   planes entre sí (a más GB, más barato el giga), y el que gana contra
-   la recarga semanal. Se recalcula con los switches, así que también
-   deja ver cuánto mejora el giga al portar el número o pagar anual.
-   La etiqueta "el más barato" se pone sola en el plan con el menor
-   costo por GB — no se hardcodea, para que siga siendo cierta si
-   cambian los precios. */
-.ppgb{align-self:flex-start;display:inline-flex;align-items:baseline;gap:7px;flex-wrap:wrap;background:rgba(101,163,13,0.12);border:1px solid rgba(101,163,13,0.30);color:#4D7C0F;font-size:17px;font-weight:800;letter-spacing:-0.02em;padding:8px 13px;border-radius:13px;transition:background .35s,border-color .35s,box-shadow .35s;}
-.ppgb .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.78;}
-.ppgb .flag{display:none;}
-.best-gb .ppgb{background:linear-gradient(120deg,rgba(101,163,13,0.20),rgba(132,204,22,0.09));border-color:rgba(101,163,13,0.52);box-shadow:0 8px 20px rgba(101,163,13,0.16);}
-.ppgb.bad{background:rgba(220,38,38,0.09);border-color:rgba(220,38,38,0.26);color:#B91C1C;}
-.vs-card .ppgb{margin-top:10px;}
-.best-gb .ppgb .flag{display:inline-block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#fff;padding:3px 8px;border-radius:999px;}
-/* Velocidad y cobertura: van en todos los planes, así que no compiten
-   con los ✓ de la tarjeta — quedan en su propia franja al pie. */
-.plan .perks{display:flex;flex-direction:column;gap:7px;margin-top:4px;padding-top:13px;border-top:1px dashed var(--line);}
-.plan .perk{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.3;}
-.plan .perk svg{width:16px;height:16px;flex:none;color:var(--cyan);}
-.plan .perk b{color:var(--ink);font-weight:800;}
-.legal-box{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 30px;box-shadow:0 14px 36px rgba(20,20,31,0.05);}
-.legal-box ol{margin:0;padding-left:18px;columns:2;column-gap:38px;}
-.legal-box li{font-size:13px;line-height:1.62;color:var(--ink-2);margin-bottom:12px;break-inside:avoid;}
-.legal-box li b{color:var(--ink);}
-.legal-upd{margin-top:6px;padding-top:16px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-3);line-height:1.6;}
-@media (max-width:760px){.legal-box{padding:24px 22px;}.legal-box ol{columns:1;}}
-.plans-sep{margin-top:38px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);}
-.plan-legal{margin-top:20px;font-size:13px;color:var(--ink-3);line-height:1.6;max-width:70ch;}
-/* En móvil los switches ocupan el ancho completo y reparten sus dos
-   opciones 50/50: si se dejan en línea con flex-wrap, la opción
-   inactiva cae sola y deja de leerse como un selector. */
-@media (max-width:640px){
-  .plan-switches{flex-direction:column;gap:10px;}
-  .switch{width:100%;flex-wrap:nowrap;}
-  .switch button{flex:1 1 0;min-width:0;justify-content:center;flex-wrap:wrap;gap:6px;padding:10px 12px;font-size:13px;text-align:center;}
-  .switch button .pill{font-size:9.5px;padding:3px 7px;}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.rings span{opacity:.2;transform:scale(.6)}}
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+<div class="prog" id="prog"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-<nav>
-  <div class="navin">
-    <img src="assets/yaubmovil-logo-dark.png" alt="Yaub Móvil">
-    <span class="wm">yaub <em>móvil</em></span>
-    <a class="nav-cta" href="#" data-wa="Hola 👋 Quiero información de Yaub Móvil">Hablar con Yaub Pal
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.4.9-.9 1-.7 1.4.9 1.5 2 2.4 3.3 3 .3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .2 0 .7-.1 1z"></path></svg>
-    </a>
-  </div>
-</nav>
+<header class="nav" id="nav"><div class="wrap">
+ <a class="brand" href="#top" aria-label="Yaub Móvil, inicio"><img src="assets/yaubmovil-logo-blanco.png" alt="Yaub Móvil"></a>
+ <ul><li><a href="#planes">Planes</a></li><li><a href="#como">Cómo me cambio</a></li><li><a href="#ahorro">Ahorro</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#yaubie">Pregúntale a Yaubie</a></li><li><a href="#" data-recarga-open>Recargar</a></li></ul>
+ <button class="btn b-lima mag" type="button" data-porta>Portarme</button>
+</div></header>
 
 <main>
-<header class="hero wrap">
-  <div class="hero-grid">
-    <div>
-      <span class="badge" data-r="" style="--r:0;"><span class="dot"></span>La nueva telefonía con IA</span>
-      <h1 data-r="" style="--r:1;">Telefonía que <span class="cy">contesta al instante</span>, conecta mejor y <span style="color:var(--lime);">cuesta menos</span>.</h1>
-      <p class="sub" data-r="" style="--r:2;">Hasta 70 GB manteniendo tu mismo número, redes sociales ilimitadas y un agente de IA que activa, porta y recarga tu línea por WhatsApp. Sin filas, sin esperas, sin letras chiquitas.</p>
-      <div class="cta-row" data-r="" style="--r:3;">
-        <a class="btn btn-solo" href="#" data-wa="Hola 👋 Quiero cambiarme a Yaub Móvil por mi cuenta">Quiero cambiarme solo
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a class="btn btn-nom" href="#" data-wa="Hola 👋 Trabajo en una empresa afiliada y quiero mi plan con descuento por nómina">Con descuento por nómina
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a class="btn btn-rec" href="#" data-recarga-open="">Recargar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-      </div>
-      <p class="altan" data-r="" style="--r:4;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"></path></svg>Respaldados por <img src="assets/logo-altan.png" alt="Red Altán"> — la red mayorista con mayor cobertura de México.</p>
-    </div>
-    <div class="hero-vis" data-r="" style="--r:2;">
-      <div class="ring"></div><div class="ring r2"></div>
-      <img class="yaubie" src="assets/yaubie.png" alt="Yaubie, el agente de Yaub Móvil">
-      <div class="chip c1">⚡ Activación <span class="em">en minutos</span></div>
-      <div class="chip c2">💬 Yaub Pal <span class="em">24/7</span></div>
-      <div class="chip c3">📲 eSIM <span class="em">o SIM física</span></div>
-    </div>
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <p class="kick"><i></i>Telefonía con IA · sobre Red Altán</p>
+   <h1 id="h1"><span class="w"><span>La</span></span> <span class="w"><span>telefonía</span></span> <span class="w"><span>que</span></span> <span class="w"><span class="c">contesta.</span></span></h1>
+   <p class="lede hi">36 GB, redes sociales ilimitadas y tu mismo número. Te cambias por chat con Yaubie, nuestro agente de IA: sin tiendas, sin filas, sin letras chiquitas.</p>
+   <div class="ctas hi">
+    <button class="btn b-lima mag" type="button" data-porta>Portarme aquí</button>
+    <a class="btn b-ghost mag" href="https://wa.me/5215589627209?text=Hola%20Yaubie%2C%20me%20quiero%20portar%20a%20Yaub%20M%C3%B3vil"><svg class="ic"><use href="#wa"/></svg>Portar por WhatsApp</a>
+   </div>
+   <div class="trust hi"><span><a href="#" data-recarga-open class="relink">¿Ya eres Yaub? Recarga aquí →</a><br><b>$280 al mes</b> por nómina<br>contra $349 en venta libre</span></div>
   </div>
-</header>
-
-<section class="wrap" id="planes">
-  <p class="kicker" data-r="">Planes vigentes</p>
-  <h2 data-r="">Tres planes mensuales. <span style="color:var(--cyan);">Hasta el triple de datos si traes tu número.</span></h2>
-  <p class="lead" data-r="">Los tres navegan a <b style="color:var(--ink);">máxima velocidad</b> sobre <b style="color:var(--ink);">Red Altán</b>, la de mayor cobertura de México, con redes sociales, llamadas y SMS ilimitados. Fíjate en el <b style="color:var(--ink);">costo por GB</b>: entre más GB, más barato te sale el giga. Al portar tu número te damos el triple de datos en Esencial y Completo, y el doble en Máximo.</p>
-
-  <div class="plan-switches" data-r="">
-    <div class="switch" data-switch="pago" role="group" aria-label="Forma de pago">
-      <button type="button" data-val="mensual" aria-pressed="false">Pago mensual</button>
-      <button type="button" class="on" data-val="anual" aria-pressed="true">Pago anual <span class="pill">precio nómina</span></button>
-    </div>
-    <div class="switch" data-switch="linea" role="group" aria-label="Tipo de línea">
-      <button type="button" class="on" data-val="porta" aria-pressed="true">Traigo mi número <span class="pill">hasta ×3 datos</span></button>
-      <button type="button" data-val="nueva" aria-pressed="false">Línea nueva</button>
-    </div>
+  <div class="orb" id="orb">
+   <div class="glow"></div>
+   <div class="rings"><span></span><span></span><span></span></div>
+   <img class="yaubie" src="assets/yaubie.webp" alt="Yaubie, el agente de IA de Yaub Móvil" data-depth="18">
+   <div class="fl" style="left:0;top:8%" data-depth="40"><div class="bub u">Me quiero cambiar sin perder mi número</div></div>
+   <div class="fl" style="right:-2%;top:26%" data-depth="-30"><div class="bub y"><small>Yaubie</small>¡Va! Te porto hoy. ¿eSIM o SIM física?</div></div>
+   <div class="fl hide-s" style="left:-4%;bottom:14%" data-depth="-50"><div class="pcard"><img src="assets/vale-sq.webp" alt=""><span>Vale · equipo Yaub</span></div></div>
+   <div class="fl" style="right:4%;bottom:6%" data-depth="55"><div class="stat"><b>36 GB</b><span>y redes ilimitadas</span></div></div>
+   <div class="fl hide-s" style="right:12%;top:-2%" data-depth="25"><div class="stat" style="background:#fff"><b>24/7</b><span>Yaubie contesta</span></div></div>
   </div>
-
-  <div class="plans plans-3">
-    <div class="plan" data-r="" style="--r:0;" data-plan="" data-nombre="Esencial" data-pub="199" data-dxn="155" data-gb-porta="9" data-gb-nueva="3">
-      <span class="tag">Esencial</span>
-      <div class="gb-big"><b data-gb="">9</b><span>GB</span></div>
-      <span class="gb-sub">redes sociales <b>ilimitadas</b></span>
-      <span class="gb-cap" data-gb-cap=""></span>
-      <span class="ppgb"><span class="lbl">sale a</span><b data-ppgb="">$0</b><span class="lbl">por GB</span><i class="flag">el más barato</i></span>
-      <ul><li>Llamadas y SMS ilimitados</li><li>eSIM o SIM física</li><li>Sin plazos forzosos</li></ul>
-      <div class="perks">
-        <span class="perk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"></path></svg><span>Navegas a <b>máxima velocidad</b>, sin cortes ni recortes</span></span>
-        <span class="perk"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3.2" height="6" rx="1"></rect><rect x="8.4" y="10" width="3.2" height="10" rx="1"></rect><rect x="13.8" y="6" width="3.2" height="14" rx="1"></rect><rect x="19.2" y="2" width="3.2" height="18" rx="1"></rect></svg><span><b>Máxima cobertura</b> — Red Altán</span></span>
-      </div>
-      <div class="price"><span class="from">Desde</span><s class="was" data-was=""></s><span class="n sm" data-price="">$199</span><small>/mes</small></div>
-      <p class="price-note" data-note=""></p>
-      <div class="go"><a href="#" data-plan-cta="" data-wa="Hola 👋 Quiero el plan Esencial de Yaub Móvil">Lo quiero</a></div>
-    </div>
-    <div class="plan star" data-r="" style="--r:1;" data-plan="" data-nombre="Completo" data-pub="349" data-dxn="280" data-gb-porta="36" data-gb-nueva="12">
-      <span class="ribbon">El más elegido</span>
-      <span class="tag">Completo</span>
-      <div class="gb-big"><b data-gb="">36</b><span>GB</span></div>
-      <span class="gb-sub">redes sociales <b>ilimitadas</b></span>
-      <span class="gb-cap" data-gb-cap=""></span>
-      <span class="ppgb"><span class="lbl">sale a</span><b data-ppgb="">$0</b><span class="lbl">por GB</span><i class="flag">el más barato</i></span>
-      <ul><li>Llamadas y SMS ilimitados</li><li>eSIM o SIM física</li><li>Disponible con descuento por nómina</li></ul>
-      <div class="perks">
-        <span class="perk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"></path></svg><span>Navegas a <b>máxima velocidad</b>, sin cortes ni recortes</span></span>
-        <span class="perk"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3.2" height="6" rx="1"></rect><rect x="8.4" y="10" width="3.2" height="10" rx="1"></rect><rect x="13.8" y="6" width="3.2" height="14" rx="1"></rect><rect x="19.2" y="2" width="3.2" height="18" rx="1"></rect></svg><span><b>Máxima cobertura</b> — Red Altán</span></span>
-      </div>
-      <div class="price"><span class="from">Desde</span><s class="was" data-was=""></s><span class="n sm" data-price="">$349</span><small>/mes</small></div>
-      <p class="price-note" data-note=""></p>
-      <div class="go"><a href="#" data-plan-cta="" data-wa="Hola 👋 Quiero el plan Completo de Yaub Móvil">Lo quiero</a></div>
-    </div>
-    <div class="plan" data-r="" style="--r:2;" data-plan="" data-nombre="Máximo" data-pub="449" data-dxn="400" data-gb-porta="70" data-gb-nueva="35">
-      <span class="tag">Máximo</span>
-      <div class="gb-big"><b data-gb="">70</b><span>GB</span></div>
-      <span class="gb-sub">redes sociales <b>ilimitadas</b></span>
-      <span class="gb-cap" data-gb-cap=""></span>
-      <span class="ppgb"><span class="lbl">sale a</span><b data-ppgb="">$0</b><span class="lbl">por GB</span><i class="flag">el más barato</i></span>
-      <ul><li>Llamadas y SMS ilimitados</li><li>eSIM o SIM física</li><li>Para quien trabaja desde el celular</li></ul>
-      <div class="perks">
-        <span class="perk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"></path></svg><span>Navegas a <b>máxima velocidad</b>, sin cortes ni recortes</span></span>
-        <span class="perk"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3.2" height="6" rx="1"></rect><rect x="8.4" y="10" width="3.2" height="10" rx="1"></rect><rect x="13.8" y="6" width="3.2" height="14" rx="1"></rect><rect x="19.2" y="2" width="3.2" height="18" rx="1"></rect></svg><span><b>Máxima cobertura</b> — Red Altán</span></span>
-      </div>
-      <div class="price"><span class="from">Desde</span><s class="was" data-was=""></s><span class="n sm" data-price="">$449</span><small>/mes</small></div>
-      <p class="price-note" data-note=""></p>
-      <div class="go"><a href="#" data-plan-cta="" data-wa="Hola 👋 Quiero el plan Máximo de Yaub Móvil">Lo quiero</a></div>
-    </div>
-  </div>
-
-  <p class="plan-legal" data-r="">Los GB del plan aplican al portar tu número: el triple en Esencial y Completo, el doble en Máximo. En línea nueva recibes 3 GB, 12 GB o 35 GB según el plan. El precio de nómina aplica si tu empresa está afiliada, o para cualquiera que contrate 12 meses por adelantado. <a href="terminos.html">Ver términos y condiciones</a>.</p>
-
-  <p class="plans-sep" data-r="">¿Solo quieres probar? Prepago por días</p>
-  <div class="plans plans-2">
-    <div class="plan" data-r="" style="--r:0;">
-      <span class="tag">7 días</span>
-      <div class="price"><span class="n sm">$62</span><small>/7 días</small></div>
-      <span class="gb">2 GB</span>
-      <ul><li>Llamadas y SMS</li><li>Ideal para probar Yaub</li></ul>
-      <div class="go"><a href="#" data-recarga-open="" data-recarga-cv="276">Lo quiero</a></div>
-    </div>
-    <div class="plan" data-r="" style="--r:1;">
-      <span class="tag">15 días</span>
-      <div class="price"><span class="n sm">$108</span><small>/15 días</small></div>
-      <span class="gb">5 GB</span>
-      <ul><li>Llamadas y SMS</li><li>Flexible, sin compromiso</li></ul>
-      <div class="go"><a href="#" data-recarga-open="" data-recarga-cv="278">Lo quiero</a></div>
-    </div>
-  </div>
+ </div>
 </section>
 
-<section class="wrap" id="recargas">
-  <p class="kicker" data-r="">Deja de recargar cada semana</p>
-  <h2 data-r="">¿Sigues pagando por recarga? <span style="color:var(--cyan);">Mira lo que pasa.</span></h2>
-  <p class="lead" data-r="">Al mes, con recargas de $50 a la semana juntas apenas 2 GB · con Yaub tienes 36 GB completos.</p>
-  <div class="vs">
-    <div class="vs-card bad" data-r="" style="--r:0;">
-      <span class="who">💸 Recarga tradicional</span>
-      <p class="line">Recargas <b>$50</b> a la semana</p>
-      <div class="big">0.5 <small>GB</small></div>
-      <p class="cap">por esos $50 de la semana</p>
-      <span class="ppgb bad"><span class="lbl">te sale a</span><b>$100.00</b><span class="lbl">por GB</span></span>
-      <ul><li>Se te acaban los datos en días</li><li>Recargar una y otra vez</li><li>Redes sociales limitadas</li></ul>
-    </div>
-    <div class="vs-card good best-gb" data-r="" style="--r:1;">
-      <span class="badge2">Yaub Móvil</span>
-      <span class="who"><img src="assets/yaubmovil-logo-dark.png" alt="Yaub Móvil"> Con Yaub</span>
-      <p class="line"><b>$70</b> a la semana vía nómina</p>
-      <div class="big cy">36 <small>GB</small></div>
-      <p class="cap">al mes · <b style="color:var(--cyan);">$70 = 9 GB a la semana</b></p>
-      <span class="ppgb"><span class="lbl">te sale a</span><b>$7.78</b><span class="lbl">por GB</span><i class="flag">13× más barato</i></span>
-      <ul><li>36 GB a velocidad plena, sin cortes</li><li>Mantienes tu mismo número</li><li>Llamadas y SMS ilimitados</li><li>Se descuenta solo de tu nómina — o pagas el año y te sale al mismo precio</li></ul>
-    </div>
+<div class="mq" aria-hidden="true"><div class="t"><span>Tu mismo número</span><span>Sin filas</span><span>36 GB al portar</span><span>Redes ilimitadas</span><span>eSIM o SIM física</span><span>Yaubie contesta 24/7</span><span>Tu mismo número</span><span>Sin filas</span><span>36 GB al portar</span><span>Redes ilimitadas</span><span>eSIM o SIM física</span><span>Yaubie contesta 24/7</span></div></div>
+
+<section class="band" id="planes" style="background:var(--panel)"><div class="wrap">
+ <div class="phead rv">
+  <div><p class="kick"><i></i>Planes</p><h2>Más gigas.<br><span class="hl">Menos pago.</span></h2><p class="lede">Máxima velocidad en Red Altán, llamadas y SMS ilimitados y redes sociales que no descuentan tus GB.</p></div>
+  <div class="ctrls">
+   <div class="seg" role="group" aria-label="Forma de pago" id="pay"><span class="pill"></span><button aria-pressed="true" data-v="anual">Pago anual</button><button aria-pressed="false" data-v="nom">Por nómina</button><button aria-pressed="false" data-v="mes">Mensual</button></div>
+   <div class="seg" role="group" aria-label="Tipo de línea" id="kind"><span class="pill"></span><button aria-pressed="true" data-v="porta">Portando mi número</button><button aria-pressed="false" data-v="nueva">Línea nueva</button></div>
   </div>
-  <div class="rs-band" data-r="">
-    <div class="t"><small>Con Yaub Móvil</small><b>Redes sociales<br>ILIMITADAS</b></div>
-    <div class="rs-icons">
-      <span class="ic"><svg viewBox="0 0 24 24"><path fill="#1877F2" d="M13.4 21.5v-7.9h2.6l.5-3.1h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.6V4.1c-.3 0-1.3-.1-2.3-.1-2.4 0-4 1.4-4 4v2.5H7.6v3.1h2.7v7.9h3.1z"></path></svg></span>
-      <span class="ic"><svg viewBox="0 0 24 24"><path fill="#0084FF" d="M12 2C6.5 2 2.2 6.1 2.2 11.2c0 2.9 1.4 5.5 3.6 7.2v3.4l3.3-1.8c.9.3 1.9.4 2.9.4 5.5 0 9.8-4.1 9.8-9.2S17.5 2 12 2zm1 12.4l-2.5-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.4 5.7z"></path></svg></span>
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.2" cy="6.8" r="1.2" fill="#E1306C" stroke="none"></circle></svg></span>
-      <span class="ic"><svg viewBox="0 0 24 24"><path fill="#14141F" d="M3.5 3h4.8l4.1 5.6L17.2 3h2.6l-6.2 7.2L20.5 21h-4.8l-4.4-6-5.2 6H3.5l6.7-7.7L3.5 3z"></path></svg></span>
-      <span class="ic wa"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.8 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.4.9-.9 1-.7 1.4.9 1.5 2 2.4 3.3 3 .3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .2 0 .7-.1 1z"></path></svg></span>
-      <span class="ic sc"><svg viewBox="0 0 24 24"><path fill="#fff" stroke="rgba(20,20,31,0.22)" stroke-width="0.6" d="M12 2.4c2.9 0 5 2.2 5.1 5.1l.1 2c.4.2.8 0 1.2-.1.5-.2 1.1-.1 1.3.3.3.5-.1 1-.7 1.3-.5.3-1.2.5-1.3 1-.1.4.1.9.4 1.4.6 1 1.5 1.9 2.6 2.3.4.1.6.4.5.7-.1.5-1 .8-2.1 1-.2 0-.3.3-.4.6-.1.3-.2.6-.6.6-.8 0-1.6-.3-2.6 0-.9.3-1.5 1.2-3.5 1.2s-2.6-.9-3.5-1.2c-1-.3-1.8 0-2.6 0-.4 0-.5-.3-.6-.6-.1-.3-.2-.6-.4-.6-1.1-.2-2-.5-2.1-1-.1-.3.1-.6.5-.7 1.1-.4 2-1.3 2.6-2.3.3-.5.5-1 .4-1.4-.1-.5-.8-.7-1.3-1-.6-.3-1-.8-.7-1.3.2-.4.8-.5 1.3-.3.4.1.8.3 1.2.1l.1-2C7 4.6 9.1 2.4 12 2.4z"></path></svg></span>
-      <span class="ic"><svg viewBox="0 0 24 24"><path fill="#229ED9" d="M21.9 5.2l-3 14.2c-.2 1-.8 1.2-1.6.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2l-10.4 6.5-4.5-1.4c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.4 1.3z"></path></svg></span>
-    </div>
+ </div>
+ <p class="paymsg" id="paymsg"><b></b> <span></span></p>
+ <div class="plans rv" id="plans"></div>
+ <div class="dots" id="pdots" aria-hidden="true"></div>
+ <div class="days rv">
+  <h3>¿Solo quieres probar?</h3>
+  <button class="day" type="button" data-recarga-open data-recarga-cv="276"><div><b>7 días · $62</b><br><span>2 GB, llamadas y SMS</span></div><span class="dgo">Recargar →</span></button>
+  <button class="day" type="button" data-recarga-open data-recarga-cv="278"><div><b>15 días · $108</b><br><span>5 GB, llamadas y SMS</span></div><span class="dgo">Recargar →</span></button>
+ </div>
+ <details class="fine"><summary>Letras chiquitas</summary><p>Precios en pesos mexicanos. Los GB completos aplican al portar tu número; en línea nueva son menores. Precio de nómina para colaboradores de empresas afiliadas; el pago anual (12 meses por adelantado) da ese mismo precio a cualquier persona. Mensual sin plazo forzoso. Paquetes por días solo para líneas Yaub activas. <a href="terminos.html">Términos y condiciones</a>.</p></details>
+</div></section>
+
+<section class="band story" id="como"><div class="wrap">
+ <div class="rv"><p class="kick"><i></i>Cómo me cambio</p><h2>Ni una fila. <span class="hl">Tres mensajes.</span></h2></div>
+ <div class="grid">
+  <div class="steps-txt" id="steps">
+   <div class="st" data-s="0"><p class="num"><b>1</b>Escríbele</p><h3>Mándale tu NIP y tu número.</h3><p>Pide tu NIP de portabilidad mandando un SMS al 051. Se lo pasas a Yaubie junto con el número que quieres portar.</p></div>
+   <div class="st" data-s="1"><p class="num"><b>2</b>Elige</p><h3>Escoge tu plan y listo.</h3><p>Con eSIM no necesitas nada más. Con SIM física: la pides, la recoges y le mandas a Yaubie tu NIP y el ICC de la SIM para activarla.</p></div>
+   <div class="st" data-s="2"><p class="num"><b>3</b>Escanea y duerme</p><h3>Despiertas ya del otro lado.</h3><p>Esa misma noche te llega tu eSIM en un QR. Escanéala antes de dormir y al despertar ya jala, con tu mismo número. Tip: porta de lunes a jueves antes de las 4 pm.</p><div class="ctas"><button class="btn b-lima mag" type="button" data-porta>Portarme aquí</button>
+    <a class="btn b-ink mag" href="https://wa.me/5215589627209?text=Hola%20Yaubie%2C%20me%20quiero%20portar%20a%20Yaub%20M%C3%B3vil"><svg class="ic"><use href="#wa"/></svg>Portar por WhatsApp</a></div></div>
   </div>
+  <div class="stick"><div class="phone"><div class="screen">
+   <div class="chead"><div class="av"><img src="assets/yaubie.webp" alt=""></div><div><b>Yaubie · Yaub Móvil</b><small>● en línea</small></div></div>
+   <div class="msgs" id="msgs">
+    <div class="m u" data-s="0">Me quiero cambiar con eSIM</div>
+    <div class="m y" data-s="0">¡Va! Mándame tu NIP (te llega mandando SMS al 051) y el número que quieres portar.</div>
+    <div class="m u" data-s="0">NIP 4821 · 81 1234 5678</div>
+    <div class="m u" data-s="1">Quiero el Yaub Star</div>
+    <div class="m k" data-s="1"><span style="font-size:12px;color:#C9C5D3">Yaub Star · pago anual</span><big>36 GB</big>$280/mes · redes ilimitadas</div>
+    <div class="m y" data-s="1">Listo, ya quedó tu portabilidad en proceso.</div>
+    <div class="m y" data-s="2">Hoy en la noche te mando tu eSIM. Escanéala antes de dormir 😴</div>
+    <div class="m qr" data-s="2"><svg viewBox="0 0 21 21" aria-hidden="true"><path fill="#14141A" d="M0 0h7v7H0zm1 1v5h5V1zm1 1h3v3H2zm12-2h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zm7-16h2v2H9zm2 2h2v2h-2zM9 4h2v3H9zm0 4h3v2H9zm4 0h2v2h-2zm4 0h4v2h-4zM8 11h2v2H8zm4 1h2v2h-2zm4-1h3v3h-3zm-7 3h2v3H9zm3 2h3v2h-3zm4 1h2v4h-2zm3-2h2v2h-2zm0 4h2v2h-2zm-8 1h3v1h-3z"/></svg><div><b style="font-size:14px">Tu eSIM Yaub</b><br><span style="font-size:12px;color:#5A5666">Escanéala al llegar a casa</span></div></div>
+    <div class="m u" data-s="2">Desperté y ya jala, mismo número 🙌</div>
+   </div>
+   <div class="cbar"><span>Escríbele a Yaubie…</span><i><svg class="ic" viewBox="0 0 24 24" style="width:18px"><path d="M4 12l16-8-6 16-2-7z" fill="#14141A"/></svg></i></div>
+  </div></div></div>
+ </div>
+</div></section>
+
+<section class="band dark" id="ahorro"><div class="wrap">
+ <div class="calc">
+  <div class="rv"><p class="kick"><i></i>Haz la cuenta</p><h2>¿Cuánto pagas hoy de celular?</h2><p class="lede">Mueve la barra. Te decimos cuánto te queda en la bolsa al año con Yaub por nómina.</p></div>
+  <div class="calcbox rv">
+   <label for="now">Pago al mes hoy <b id="nowv">$400</b></label>
+   <input type="range" id="now" min="150" max="900" step="10" value="400">
+   <div class="res">
+    <div><span>Pagas al año hoy</span><b id="r1">$4,800</b><small>con tu compañía actual</small></div>
+    <div class="win"><span>Te ahorras al año</span><b id="r2">$1,440</b><small>con el Yaub Star a $280 · 36 GB</small></div>
+   </div>
+  </div>
+ </div>
+ <div style="margin-top:clamp(56px,7vw,96px)" class="rv">
+  <div class="big13" id="x13">13×</div>
+  <h2 style="margin-top:14px;max-width:16ch">más barato por giga que la recarga de siempre.</h2>
+  <div class="race" id="race">
+   <div class="lane"><span>Recarga de $50 a la semana</span><div class="tr"><i data-w="1.4"></i></div><b>0.5 GB</b></div>
+   <div class="lane win"><span><b style="font-size:inherit;letter-spacing:0">Yaub por nómina</b> · $70 a la semana</span><div class="tr"><i data-w="100"></i></div><b>36 GB/mes</b></div>
+  </div>
+  <p class="lede">La recarga sale en ≈ $100 por GB. Yaub por nómina, en ≈ $7.78.</p>
+ </div>
+</div></section>
+
+<section class="band" id="yaubie"><div class="wrap ask">
+ <div class="rv">
+  <p class="kick"><i></i>Pregúntale a Yaubie</p>
+  <h2>Un agente de IA que <span class="hl">sí contesta.</span></h2>
+  <p class="lede">Activa, porta, recarga, te dice tu saldo y tu vigencia, y levanta tickets. A las 3 de la mañana también. Pruébalo aquí, también es nuestra sección de dudas:</p>
+  <img class="askme" src="assets/yaubie.webp" alt="" loading="lazy">
+ </div>
+ <div class="askbox rv">
+  <div class="askchat" id="askchat" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+ </div>
+</div></section>
+
+<section class="band biz" id="empresas" style="background:var(--panel)"><div class="wrap grid">
+ <div class="rv">
+  <p class="kick"><i></i>Para empresas</p>
+  <h2>Un beneficio que tu gente sí usa.</h2>
+  <p class="lede">Afilia a tu empresa y tus colaboradores obtienen el plan Yaub Star con 36 GB cobrado directo por nómina. Cero carga para RH: Yaubie atiende cada alta, portabilidad y duda.</p>
+  <div class="offer"><b>$280</b><s>$349</s><span style="color:var(--soft)">al mes por colaborador</span></div>
+  <div class="ctas"><a class="btn b-ink mag" href="https://wa.me/5215589627209?text=Hola%2C%20soy%20de%20Recursos%20Humanos%20y%20quiero%20afiliar%20mi%20empresa%20al%20descuento%20por%20n%C3%B3mina%20de%20Yaub%20M%C3%B3vil" target="_blank" rel="noopener">Afiliar a mi empresa</a></div>
+  <div class="partners">Empresas afiliadas<img class="gab" src="assets/logo-gabssa-trim.png" alt="Grupo Gabssa"></div>
+ </div>
+ <div class="bizcard rv">
+  <h3>Así funciona el convenio</h3>
+  <ol>
+   <li><div><b>Firmamos el convenio</b><span>Definimos con RH cómo se valida a cada colaborador.</span></div></li>
+   <li><div><b>Tu gente se cambia por chat</b><span>Yaubie da de alta la línea con su mismo número, eSIM o SIM física.</span></div></li>
+   <li><div><b>El cobro va por nómina</b><span>Sin tarjetas ni recargas. El descuento se aplica cada periodo.</span></div></li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="band" id="herramientas"><div class="wrap">
+ <div class="rv"><p class="kick"><i></i>Herramientas</p><h2>Todo en segundos.<br><span class="hl">Antes y después.</span></h2></div>
+ <div class="tools" id="tools">
+  <div class="tool rv"><div class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>¿Hay cobertura?</h3><p>Escribe tu código postal y lo validamos al instante.</p>
+   <form data-cobertura novalidate><input inputmode="numeric" maxlength="5" placeholder="Ej. 64000" aria-label="Código postal"><button class="btn b-lima" type="submit">Validar</button></form><div class="tool-out" data-out hidden></div></div>
+  <div class="tool rv"><div class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>¿Mi cel es compatible?</h3><p>Marca *#06# y pega tu IMEI. Te decimos si sirve y si acepta eSIM.</p>
+   <form data-compatibilidad novalidate><input inputmode="numeric" maxlength="16" placeholder="IMEI (14 a 16 dígitos)" aria-label="IMEI"><button class="btn b-lima" type="submit">Revisar</button></form><div class="tool-out" data-out hidden></div></div>
+  <div class="tool rv"><div class="ticon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Recarga tu línea</h3><p>Pon tu número Yaub y paga aquí mismo. Se acredita sola.</p>
+   <form data-recarga-form novalidate><input inputmode="tel" maxlength="10" placeholder="Tu número Yaub" aria-label="Número Yaub"><button class="btn b-lima" type="submit">Recargar</button></form></div>
+ </div>
+</div></section>
+
+<section class="band app" style="padding-top:0"><div class="wrap grid">
+ <div class="rv">
+  <p class="kick"><i></i>App Yaub Móvil</p>
+  <h2>Tu línea, en tu bolsillo.</h2>
+  <p class="lede">Tus GB, tu vigencia y tus recompensas cuando quieras. Y si algo no cuadra, Yaubie está a un toque.</p>
+  <div class="ctas"><a class="btn b-ink mag" href="https://apps.apple.com">Descargar en App Store</a></div>
+ </div>
+ <div class="appcard rv" aria-label="Vista de ejemplo de la app">
+  <div class="wide"><div><span>Yaub Star</span><b style="color:var(--lima)" id="gbleft">22.4 GB</b><span>de 36 GB disponibles</span></div>
+   <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#2C2C36" stroke-width="10"/><circle id="ringc" cx="50" cy="50" r="42" fill="none" stroke="#C8F56A" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/></svg></div>
+  <div><span>Vigencia</span><b>18 días</b><div class="meter"><i></i></div></div>
+  <div><span>Yaub Rewards</span><b>$100</b><span>por cada amigo que porta</span></div>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--panel);padding-block:clamp(64px,7vw,104px)"><div class="wrap">
+ <div class="rv"><p class="kick"><i></i>El equipo Yaub Móvil</p><h2>Ellos te explican.<br>Yaubie lo resuelve.</h2><p class="lede">Vale, Chuy y Paty son la cara de Yaub Móvil. En Reels te explican, sin rollo, cómo cambiarte, qué plan te conviene y cómo ahorrar.</p></div>
+ <div class="compas rv">
+  <article class="cp tilt" tabindex="0"><img src="assets/vale.webp" alt="Vale, influencer virtual de Yaub Móvil" loading="lazy"><div class="say"><div class="bub u">Te enseño a cambiarte sin pisar una tienda.</div></div><div class="band2"><b>Vale</b><span>Te explica cómo cambiarte</span></div></article>
+  <article class="cp tilt" tabindex="0"><img src="assets/chuy.webp" alt="Chuy, influencer virtual de Yaub Móvil" loading="lazy"><div class="say"><div class="bub u">Te digo qué plan te conviene según cómo usas el cel.</div></div><div class="band2"><b>Chuy</b><span>Te ayuda a escoger plan</span></div></article>
+  <article class="cp tilt" tabindex="0"><img src="assets/paty.webp" alt="Paty, influencer virtual de Yaub Móvil" loading="lazy"><div class="say"><div class="bub u">Te enseño a sacarle jugo a tu quincena con Yaub.</div></div><div class="band2"><b>Paty</b><span>Te cuenta cómo ahorrar</span></div></article>
+ </div>
+ <p class="ai-note">Vale, Chuy y Paty son personajes de Yaub Móvil creados con IA. Búscalos en <a href="https://instagram.com/yaub.movil">@yaub.movil</a>.</p>
+</div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="band final">
+ <div class="rings" aria-hidden="true"><span></span><span></span><span></span></div>
+ <div class="wrap" style="position:relative">
+  <img class="yb" src="assets/yaubie.webp" alt="" loading="lazy">
+  <h2 class="rv">Tu mismo número.<br>Sin filas.</h2>
+  <p class="lede rv">Escríbele a Yaubie y en minutos ya estás pagando menos.</p>
+  <div class="ctas rv"><button class="btn mag" type="button" data-porta style="background:var(--tinta);color:#fff">Portarme aquí</button><a class="btn b-ghost mag" href="https://wa.me/5215589627209?text=Hola%20Yaubie%2C%20me%20quiero%20portar%20a%20Yaub%20M%C3%B3vil"><svg class="ic"><use href="#wa"/></svg>Portar por WhatsApp</a></div>
+ </div>
 </section>
 
-<div class="mq-band" data-r="">
-  <p class="mq-label">Empresas afiliadas al descuento por nómina</p>
-  <div class="mq" aria-label="Carrusel de empresas afiliadas">
-    <!-- pista duplicada para loop infinito -->
-    <span class="co"><img src="assets/logo-gabssa.png" alt="Grupo Gabssa"></span>
-    <span class="co soon">Tu empresa podría ser la siguiente →</span>
-    <span class="co"><img src="assets/logo-gabssa.png" alt="Grupo Gabssa"></span>
-    <span class="co soon">¿Eres RH? Escríbenos</span>
-    <span class="co"><img src="assets/logo-gabssa.png" alt="Grupo Gabssa"></span>
-    <span class="co soon">Tu empresa podría ser la siguiente →</span>
-    <span class="co"><img src="assets/logo-gabssa.png" alt="Grupo Gabssa"></span>
-    <span class="co soon">¿Eres RH? Escríbenos</span>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmt" hidden>
+ <div class="pm-bg" data-close></div>
+ <div class="pm-card">
+  <button class="pm-x" type="button" data-close aria-label="Cerrar">×</button>
+  <form id="pf" novalidate>
+   <div class="pm-head"><div class="av"><img src="assets/yaubie.webp" alt=""></div><div><h3 id="pmt">Pórtate a Yaub Móvil</h3><p>Llena esto y Yaubie hace el resto.</p></div></div>
+   <div class="seg pm-seg" role="group" aria-label="Tipo de SIM" id="psim"><span class="pill"></span><button type="button" aria-pressed="true" data-v="esim">eSIM</button><button type="button" aria-pressed="false" data-v="sim">SIM física</button></div>
+   <label class="fl2">Número que quieres portar<input id="pn" inputmode="tel" maxlength="10" placeholder="10 dígitos" autocomplete="tel-national"></label>
+   <label class="fl2">NIP de portabilidad<input id="pnip" inputmode="numeric" maxlength="4" placeholder="4 dígitos"><small>Pídelo mandando un SMS al <b>051</b>. Te llega al momento.</small></label>
+   <div class="row2">
+    <label class="fl2">Plan<select id="pplan"><option>Yaub Go</option><option selected>Yaub Star</option><option>Yaub Ultra</option></select></label>
+    <label class="fl2">Pago<select id="ppay"><option value="anual">Anual</option><option value="nom">Por nómina</option><option value="mes">Mensual</option></select></label>
+   </div>
+   <label class="fl2">Tu nombre<input id="pname" autocomplete="name" placeholder="Nombre y apellido"></label>
+   <div id="psimbox" hidden>
+    <div class="seg pm-seg" role="group" aria-label="¿Ya tienes tu SIM?" id="phave"><span class="pill"></span><button type="button" aria-pressed="false" data-v="si">Ya tengo mi SIM</button><button type="button" aria-pressed="true" data-v="no">Mándenme una</button></div>
+    <label class="fl2" id="piccw" hidden>ICC de tu SIM<input id="picc" inputmode="numeric" maxlength="20" placeholder="19 o 20 dígitos, viene en la tarjeta"></label>
+    <label class="fl2" id="paddrw">Dirección de envío<input id="paddr" autocomplete="street-address" placeholder="Calle, número, colonia y CP"></label>
+   </div>
+   <p class="pm-tip" id="ptip">Con eSIM, esa misma noche te llega tu QR: escanéalo antes de dormir y al despertar ya jala. Mejor de lunes a jueves antes de las 4 pm.</p>
+   <p class="pm-err" id="perr" aria-live="polite"></p>
+   <button class="btn b-lima" type="submit" style="width:100%">Enviar mi portabilidad</button>
+   <p class="pm-legal">Tus datos se usan solo para tu portabilidad, conforme a nuestro <a href="terminos.html">aviso de privacidad</a>.</p>
+  </form>
+  <div id="pok" hidden class="pm-ok">
+   <img src="assets/yaubie.webp" alt="" style="width:120px;margin:0 auto 10px">
+   <h3>¡Listo, ya casi!</h3>
+   <p id="pokt">Abre WhatsApp y manda el mensaje: Yaubie confirma tus datos e inicia tu portabilidad.</p>
+   <a class="btn b-lima" id="pwa" href="#" style="width:100%;margin-top:18px"><svg class="ic"><use href="#wa"/></svg>Enviar a Yaubie por WhatsApp</a>
   </div>
+ </div>
 </div>
-
-<section class="wrap">
-  <p class="kicker" data-r="">Sin salir de aquí</p>
-  <h2 data-r="">Cobertura, equipo y recarga <span style="color:var(--cyan);">en esta página.</span></h2>
-  <div class="tools">
-    <div class="tool" data-r="" style="--r:1;">
-      <h3>📍 ¿Llega Yaub a tu zona?</h3>
-      <p>Escribe tu código postal y validamos la cobertura al instante.</p>
-      <form class="field" data-cobertura="">
-        <input type="text" inputmode="numeric" maxlength="5" placeholder="Código postal" required="">
-        <button type="submit">Validar</button>
-      </form>
-      <div class="tool-out" data-out="" hidden=""></div>
-    </div>
-    <div class="tool" data-r="" style="--r:2;">
-      <h3>📱 ¿Tu equipo es compatible?</h3>
-      <p>Pon tu IMEI y te decimos si sirve en la red y si soporta eSIM.</p>
-      <form class="field" data-compatibilidad="">
-        <input type="text" inputmode="numeric" maxlength="16" placeholder="IMEI (14-16 dígitos)" required="">
-        <button type="submit">Revisar</button>
-      </form>
-      <p class="tool-hint">Márcalo con <b>*#06#</b> en tu teléfono.</p>
-      <div class="tool-out" data-out="" hidden=""></div>
-    </div>
-    <div class="tool" data-r="" style="--r:3;">
-      <h3>⚡ Recarga en segundos</h3>
-      <p>Pon tu número Yaub, elige tu recarga y paga aquí mismo. Se acredita sola.</p>
-      <form class="field" data-recarga-form="">
-        <input type="tel" inputmode="numeric" maxlength="10" placeholder="Tu número a 10 dígitos" required="">
-        <button type="submit">Recargar</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     TÉRMINOS Y CONDICIONES
-     Redactados a partir de lo que la propia página anuncia (precios,
-     GB, portabilidad, nómina/anual, red y prepagos). Si Yaub tiene un
-     documento legal firmado, este bloque se reemplaza por el enlace a
-     ese documento — el ancla #terminos ya está ligada desde el footer
-     y desde la nota de los planes, así que solo cambia el contenido.
-     ============================================================ -->
-<section class="wrap" id="terminos">
-  <p class="kicker" data-r="">Sin letras chiquitas</p>
-  <h2 data-r="">Términos y condiciones</h2>
-  <p class="lead" data-r="">Lo esencial en 12 puntos. El documento completo, con las 27 cláusulas del servicio, está en <a href="terminos.html">términos y condiciones</a>.</p>
-  <div class="legal-box" data-r="">
-    <ol>
-      <li><b>Precios.</b> En pesos mexicanos, por mes de servicio. Los de esta página son los vigentes a la fecha de publicación y pueden cambiar; el precio que aplica es el que se te confirma al contratar.</li>
-      <li><b>Datos y portabilidad.</b> Los 9, 36 y 70 GB aplican al <b>portar tu número</b> desde otra compañía. En línea nueva el plan incluye 3, 12 y 35 GB respectivamente (el triple al portar en Esencial y Completo, el doble en Máximo).</li>
-      <li><b>Precio con descuento por nómina.</b> $155, $280 y $400 al mes aplican para personal de empresas afiliadas al convenio, y se cobran vía nómina a través de la empresa.</li>
-      <li><b>Precio con pago anual.</b> Cualquier persona obtiene ese mismo precio pagando 12 meses por adelantado: $1,860, $3,360 o $4,800 según el plan, liquidados al contratar.</li>
-      <li><b>Pago mes a mes.</b> Sin plazo forzoso, el precio es el de venta al público: $199, $349 o $449 al mes.</li>
-      <li><b>Redes sociales ilimitadas.</b> Su consumo no descuenta de tus GB. Aplica a las apps que se muestran en esta página; el detalle de qué uso entra en cada una te lo confirma Yaub Pal por WhatsApp.</li>
-      <li><b>Llamadas y SMS.</b> Ilimitados, incluidos en los tres planes mensuales.</li>
-      <li><b>Velocidad.</b> Los GB del plan se navegan a velocidad plena, sin cortes ni reducción de velocidad mientras tengas GB disponibles.</li>
-      <li><b>Red y cobertura.</b> El servicio opera sobre Red Altán y la cobertura depende de tu zona. Valida tu código postal <a href="#planes">en esta misma página</a> antes de contratar.</li>
-      <li><b>Equipo y SIM.</b> Tu equipo debe estar liberado y ser compatible con la red; puedes revisarlo con tu IMEI en esta página. La activación es con eSIM o SIM física, según lo que soporte tu equipo.</li>
-      <li><b>Prepago por días.</b> Los paquetes de $62 (2 GB / 7 días) y $108 (5 GB / 15 días) son recargas para líneas Yaub Móvil ya activas, con la vigencia indicada en cada uno.</li>
-      <li><b>Cómo se contrata.</b> Los planes mensuales se contratan por WhatsApp con Yaub Pal; las recargas se pagan en línea desde esta página.</li>
-    </ol>
-    <p class="legal-upd">Última actualización: agosto de 2026 · Yaub Móvil opera sobre Red Altán. Este es el resumen: consulta el <a href="terminos.html"><b>documento completo de términos y condiciones</b></a> para portabilidad, nómina, pago anual, cancelaciones, cobertura y datos personales. ¿Dudas? <a href="#" data-wa="Hola 👋 Tengo una duda sobre los términos y condiciones de los planes de Yaub Móvil">Pregúntale a Yaub Pal</a>.</p>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="appband" data-r="">
-    <div>
-      <h2>Tu línea, en tu bolsillo.</h2>
-      <p>Consulta tu saldo, tus GB y tus recompensas desde la app de Yaub Móvil.</p>
-    </div>
-    <div class="stores">
-      <a class="store" href="https://apps.apple.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c0-2.29 1.87-3.38 1.95-3.44-1.06-1.55-2.72-1.77-3.31-1.79-1.4-.14-2.75.83-3.46.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74s1.78.74 3 .72c1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.44-3.71zM14.77 5.4c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.66 1.37-.58.68-1.1 1.77-.96 2.81 1.01.08 2.05-.51 2.68-1.28z"></path></svg>App Store</a>
-    </div>
-  </div>
-</section>
-
-<footer class="wrap">
-  <div class="foot-in">
-    <img src="assets/yaubmovil-logo-dark.png" alt="Yaub Móvil">
-    <span>© 2026 Yaub Móvil · sobre Red Altán · yaubmovil.mx</span>
-    <span class="sp"><a href="#planes">Planes</a><a href="terminos.html">Términos y condiciones</a><a href="#" data-wa="Hola 👋 Soy de Recursos Humanos y quiero afiliar mi empresa al descuento por nómina">Empresas</a></span>
-  </div>
-</footer>
 </main>
 
-<a class="wa-float" href="#" data-wa="Hola 👋 Quiero información de Yaub Móvil" aria-label="WhatsApp">
-  <svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.8.9 3.8 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.4.9-.9 1-.7 1.4.9 1.5 2 2.4 3.3 3 .3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .2 0 .7-.1 1z"></path></svg>
-</a>
+<footer><div class="wrap">
+ <a class="brand" href="#top"><img src="assets/yaubmovil-logo-blanco.png" alt="Yaub Móvil"></a>
+ <div><a href="#planes">Planes</a><a href="#empresas">Empresas</a><a href="terminos.html">Términos y condiciones</a><a href="https://instagram.com/yaub.movil">Instagram</a><a href="https://wa.me/5215589627209" target="_blank" rel="noopener">WhatsApp</a></div>
+ <span style="display:flex;align-items:center;gap:12px">© 2026 Yaub Móvil · Operado sobre <img src="assets/logo-altan.png" alt="Red Altán" style="height:34px;width:auto;background:#fff;border-radius:8px;padding:4px 8px"></span>
+</div></footer>
 
+<a class="wa-float" href="https://wa.me/5215589627209?text=Hola%20Yaubie%2C%20quiero%20informaci%C3%B3n%20de%20Yaub%20M%C3%B3vil" target="_blank" rel="noopener" aria-label="Escríbele a Yaubie por WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-/* ============================================================
-   NÚMERO DE WHATSAPP — cambia solo esta línea.
-   Línea oficial de Yaub Móvil (WABA "Yaub Movil", agente conectado al CRM
-   para activaciones, portabilidad y recargas): +52 1 55 8962 7209.
-   Formato = tal como está registrada la WABA (52 + 1 + 10 dígitos); es el que
-   wa.me resuelve sin ambigüedad para móviles de México.
-   Fuente de verdad: whatsapp_numbers en yaub-platform-prod.
-   ============================================================ */
-const WA_NUMBER = "5215589627209";
-/* recarga.js lo reusa como fallback si el catálogo de recargas no responde. */
-window.YAUB_WA_NUMBER = WA_NUMBER;
+{
+const WA_NUMBER='5215589627209';window.YAUB_WA_NUMBER=WA_NUMBER;
+const WA='https://wa.me/'+WA_NUMBER;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const f2=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const G=window.gsap&&!RM;
+if(G)document.documentElement.classList.add('js');
 
-function waUrl(msg){return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);}
-document.querySelectorAll("[data-wa]").forEach(a => {
-  a.href = waUrl(a.dataset.wa);
-  a.target = "_blank"; a.rel = "noopener";
-});
-/* Ya no hay [data-waform]: los formularios de cobertura y compatibilidad se
-   resuelven en la página (herramientas.js) y el de recarga abre la pasarela
-   (recarga.js). WhatsApp queda para comprar, no para consultar. */
-/* ============================================================
-   PLANES MENSUALES — precio y GB se calculan aquí, no se escriben
-   a mano en cada tarjeta, para que las dos reglas del producto
-   vivan en un solo lugar:
-     1) Portabilidad = más datos que línea nueva: ×3 en Esencial y
-        Completo, ×2 en Máximo (los data-gb-* de la tarjeta traen
-        ambos valores; el "doble/triple" se deriva de ellos).
-     2) El precio de venta al público baja al precio de nómina si
-        el cliente contrata 12 meses por adelantado.
-   Para cambiar precios o GB, edita los data-* de la tarjeta.
-   ============================================================ */
-(function(){
-  const mx = n => "$" + n.toLocaleString("es-MX");
-  /* El costo por GB casi nunca es entero, así que va con dos decimales
-     fijos: "$9.69 por GB" compara mejor que "$9.7" o "$10". */
-  const mxc = n => "$" + n.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const cards = Array.from(document.querySelectorAll("[data-plan]"));
-  /* "el doble" / "el triple": sale de la proporción porta ÷ nueva. */
-  const mult = card => {
-    const r = Math.round(+card.dataset.gbPorta / +card.dataset.gbNueva);
-    return r === 2 ? "el doble" : r === 3 ? "el triple" : "×" + r;
-  };
-  if (!cards.length) return;
-  /* Abre en ANUAL a propósito: es el precio más bajo de cada plan, y así
-     lo primero que se ve grande es el "desde". */
-  const state = { pago: "anual", linea: "porta" };
+/* plans */
+const P=[
+ {n:'Yaub Go',porta:9,nueva:3,mes:199,nom:155,anual:1860,x:'Triple de datos al portar',d:'Para lo diario'},
+ {n:'Yaub Star',porta:36,nueva:12,mes:349,nom:280,anual:3360,x:'Triple de datos al portar',d:'36 GB para todo el mes',hot:1},
+ {n:'Yaub Ultra',porta:70,nueva:35,mes:449,nom:400,anual:4800,x:'Doble de datos al portar',d:'Para quien trabaja desde el cel'}];
+let pay='anual',kind='porta',first=true;
+const PM={anual:['Despreocúpate de pagar cada mes.','Pagas una vez y disfrutas tu internet todo el año, al precio más bajo.'],nom:['Se descuenta solito de tu nómina.','Para colaboradores de empresas afiliadas.'],mes:['Sin plazo forzoso.','Pagas mes a mes y te vas cuando quieras.']};
+const draw=()=>{
+ const pm=document.getElementById('paymsg');if(pm){pm.querySelector('b').textContent=PM[pay][0];pm.querySelector('span').textContent=PM[pay][1]}
+ $('#plans').innerHTML=P.map(p=>{
+  const gb=p[kind],m=pay==='anual'?p.anual/12:p[pay];
+  const big=f(m);
+  const unit='<span style="font-size:15px;font-weight:300">/mes</span>';
+  const strike=pay!=='mes'?`<s>${f(p.mes)}/mes</s>`:'';
+  const per=(pay==='anual'?`Pagas ${f(p.anual)} al año · `:'')+`≈ ${f2(m/gb)} por GB`;
+  return `<article class="plan tilt${p.hot?' hot':''}">${p.hot?'<span class="tag">El más elegido</span>':''}
+   <h3>${p.n}</h3><p class="sub">${p.d}</p>
+   <div class="gb"><span class="cnt" data-to="${gb}">${gb}</span><small> GB</small></div><p class="sub">${kind==='porta'?p.x:'En línea nueva'}</p>
+   <div class="price"><b>${big}</b>${unit}${strike}</div><p class="per">${per}</p>
+   <button class="more" type="button" aria-expanded="false">Ver qué incluye</button>
+   <ul><li>Redes sociales ilimitadas</li><li>Llamadas y SMS ilimitados</li><li>Máxima velocidad en Red Altán</li><li>eSIM o SIM física</li></ul>
+   <button class="btn ${p.hot?'b-lima':''}" type="button" data-porta data-plan="${p.n}">Lo quiero</button></article>`}).join('');
+ if(!first&&G)gsap.from('#plans .cnt',{textContent:0,duration:.7,ease:'power2.out',snap:{textContent:1}});
+ first=false;bindTilt();dots();
+};
+const pill=seg=>{const b=seg.querySelector('[aria-pressed=true]'),p=seg.querySelector('.pill');p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'};
+for(const id of['pay','kind']){const seg=$('#'+id);
+ seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of seg.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
+  id==='pay'?pay=b.dataset.v:kind=b.dataset.v;pill(seg);draw();});
+ pill(seg);new ResizeObserver(()=>pill(seg)).observe(seg);}
 
-  function render(){
-    const anual = state.pago === "anual";
-    const porta = state.linea === "porta";
-    const costos = cards.map(card => (anual ? +card.dataset.dxn : +card.dataset.pub) /
-      +(porta ? card.dataset.gbPorta : card.dataset.gbNueva));
-    const mejor = Math.min.apply(null, costos);
-    cards.forEach((card, i) => {
-      const pub = +card.dataset.pub, dxn = +card.dataset.dxn;
-      const nombre = card.dataset.nombre;
-      const gb = porta ? card.dataset.gbPorta : card.dataset.gbNueva;
-      const precio = anual ? dxn : pub;
+/* tilt */
+function bindTilt(){if(!fine||RM)return;for(const el of $$('.tilt')){if(el._t)continue;el._t=1;
+ el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`});
+ el.addEventListener('mouseleave',()=>el.style.transform='');}}
+const PL=$('#plans'),PD=$('#pdots');
+function dots(){PD.innerHTML=[...PL.children].map(()=>'<i></i>').join('');sync()}
+function sync(){const c=PL.scrollLeft+PL.clientWidth/2;let best=0,bd=1e9;[...PL.children].forEach((k,i)=>{const d=Math.abs(k.offsetLeft+k.offsetWidth/2-c);if(d<bd){bd=d;best=i}});[...PD.children].forEach((d,i)=>d.classList.toggle('on',i===best))}
+PL.addEventListener('scroll',sync,{passive:true});
+PL.addEventListener('click',e=>{if(e.target.closest('a'))return;const p=e.target.closest('.plan');if(!p||!matchMedia('(max-width:1000px)').matches)return;
+ const o=!p.classList.contains('open');for(const k of PL.children)k.classList.toggle('open',o);for(const b of PL.querySelectorAll('.more')){b.setAttribute('aria-expanded',o);b.textContent=o?'Ocultar':'Ver qué incluye'}});
+draw();
+const centerHot=()=>{if(!matchMedia('(max-width:1000px)').matches)return;const h=PL.querySelector('.hot');if(h)PL.scrollLeft=h.offsetLeft-(PL.clientWidth-h.offsetWidth)/2;sync()};
+requestAnimationFrame(centerHot);
 
-      card.querySelector("[data-ppgb]").textContent = mxc(costos[i]);
-      card.classList.toggle("best-gb", costos[i] === mejor);
-      card.querySelector("[data-price]").textContent = mx(precio);
-      /* El precio de lista solo existe en modo anual; en mensual se vacía
-         (y no en display:none) para que el <s> conserve caja y la línea
-         pueda animarse al volver a entrar. */
-      card.querySelector("[data-was]").textContent = anual ? mx(pub) : "";
-      /* Solo el número: el "GB" es un <span> aparte, a otro tamaño. */
-      card.querySelector("[data-gb]").textContent = gb;
-      card.querySelector("[data-gb-cap]").textContent = porta
-        ? "portando tu número — " + mult(card) + " de datos"
-        : "en línea nueva · " + card.dataset.gbPorta + " GB si portas tu número";
-      card.querySelector("[data-note]").innerHTML = anual
-        ? "Pagas <b>" + mx(dxn * 12) + "</b> por 12 meses · ahorras " + mx((pub - dxn) * 12) + " al año."
-        : "Mes a mes, sin plazo. <b>" + mx(dxn) + "/mes</b> con nómina o pagando el año.";
+/* magnetic buttons + cursor glow */
+if(fine&&!RM){
+ for(const b of $$('.mag')){b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')}
+ const c=$('#cursor');addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'},{passive:true});
+ const orb=$('#orb');orb.parentElement.parentElement.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  for(const el of orb.querySelectorAll('[data-depth]')){const d=+el.dataset.depth;el.style.transform=(el.classList.contains('yaubie')?'translate(-50%,-50%) ':'')+`translate(${x*d}px,${y*d}px)`}});
+}
 
-      const linea = porta ? "portando mi número" : "en línea nueva";
-      const msg = anual
-        ? "Hola 👋 Quiero el plan " + nombre + " de Yaub Móvil en pago anual (" + mx(dxn) + "/mes, " + gb + " GB " + linea + ")"
-        : "Hola 👋 Quiero el plan " + nombre + " de Yaub Móvil de " + mx(pub) + "/mes (" + gb + " GB " + linea + ")";
-      const cta = card.querySelector("[data-plan-cta]");
-      cta.dataset.wa = msg;
-      cta.href = waUrl(msg);
-    });
-    /* La clase va en el frame siguiente: si se pone junto con el texto del
-       precio de lista, el navegador colapsa ambos cambios en un solo
-       recálculo y la tachadura aparece de golpe en vez de dibujarse. */
-    requestAnimationFrame(function(){
-      cards.forEach(card => card.classList.toggle("is-anual", anual));
-    });
-  }
+/* nav + progress */
+let ly=0;const nav=$('#nav'),prog=$('#prog');
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>40);nav.classList.toggle('hide',y>ly&&y>600);ly=y;
+ prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
 
-  document.querySelectorAll("[data-switch]").forEach(sw => {
-    sw.addEventListener("click", e => {
-      const btn = e.target.closest("button[data-val]");
-      if (!btn || btn.classList.contains("on")) return;
-      sw.querySelectorAll("button").forEach(b => {
-        const on = b === btn;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      state[sw.dataset.switch] = btn.dataset.val;
-      render();
-    });
-  });
+/* story: messages by step */
+const msgs=$$('#msgs .m');
+const show=s=>{for(const m of msgs)m.classList.toggle('off',+m.dataset.s>s);for(const st of $$('.st'))st.classList.toggle('on',+st.dataset.s===s)};
+const mob=matchMedia('(max-width:1000px)');
+show(mob.matches?2:0);
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!mob.matches)show(+e.target.dataset.s)},{rootMargin:'-45% 0px -45% 0px'});
+for(const st of $$('.st'))io.observe(st);
 
-  render();
-})();
-/* reveal on scroll */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
-document.querySelectorAll("[data-r]").forEach(el => io.observe(el));
+/* calculator */
+const now=$('#now');
+const calc=()=>{const v=+now.value,y=v*12,s=Math.max(0,(v-280)*12);$('#nowv').textContent=f(v);$('#r1').textContent=f(y);$('#r2').textContent=f(s);
+ now.style.setProperty('--p',((v-150)/(900-150)*100)+'%')};
+now.addEventListener('input',calc);calc();
+
+/* race + ring + counters when visible */
+const once=(el,fn,th=.4)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){fn();o.disconnect()}},{threshold:th});o.observe(el)};
+once($('#race'),()=>{for(const i of $$('#race i'))i.style.width=i.dataset.w+'%'});
+once($('#ringc'),()=>{$('#ringc').style.strokeDashoffset=264*(1-22.4/36)});
+
+/* ask yaubie */
+const QA=[
+ ['¿Cuánto cuesta el plan Yaub Star?','36 GB al portar tu número, redes ilimitadas, llamadas y SMS ilimitados. $349 al mes, o $280 si tu empresa está afiliada o pagas anual. 😉'],
+ ['¿Pierdo mi número?','Para nada. Me mandas tu NIP (lo pides con un SMS al 051) y el número a portar. Con eSIM, esa noche te mando tu QR: lo escaneas antes de dormir y al despertar ya jala. Lo mejor es portar de lunes a jueves antes de las 4 pm.'],
+ ['¿Hay cobertura en mi zona?','Pásame tu código postal y te digo al momento. Usamos Red Altán, la red mayorista con cobertura en todo México.'],
+ ['¿Cómo recargo?','Aquí mismo: le das a Recargar, pones tu número, eliges tu recarga y pagas. En cuanto se confirma, tus megas se activan solos.'],
+ ['¿Las redes gastan mis GB?','No. WhatsApp, Facebook, Instagram y demás apps de redes incluidas no descuentan de tus GB.'],
+ ['¿Funciona mi cel?','Marca *#06#, mándame tu IMEI y reviso que sea compatible (VoLTE y banda 28). Tiene que estar liberado.'],
+ ['¿Hay plazo forzoso?','No. El mensual es sin plazo forzoso. El anual son 12 meses por adelantado al precio de nómina, y cualquiera lo puede tomar.'],
+ ['¿Qué pasa en línea nueva?','También puedes sacar número nuevo, solo que los GB son menores: 3, 12 o 35 GB según el plan. Al portar te toca el triple (o doble en Yaub Ultra).'],
+ ['¿Y con SIM física?','Pides tu SIM y la recoges. Luego me mandas tu NIP y el ICC que viene en la SIM, y yo la activo.'],
+ ['¿Cómo contrato?','Aquí mismo conmigo por WhatsApp. Me mandas tu NIP y tu número, escoges plan y listo.']];
+const chat=$('#askchat'),chips=$('#chips');let busy=false;
+const add=(cls,html)=>{const r=document.createElement('div');r.className='arow';if(cls==='u')r.style.justifyContent='flex-end';
+ r.innerHTML=(cls==='y'?'<div class="av" style="width:32px;height:32px"><img src="assets/yaubie.webp" alt=""></div>':'')+`<div class="m ${cls}">${html}</div>`;chat.append(r);chat.scrollTop=chat.scrollHeight;return r};
+const say=(t,cb)=>{const r=add('y','<span class="typing"><i></i><i></i><i></i></span>');r.querySelector('.m').style.padding='0';r.querySelector('.m').style.background='none';
+ setTimeout(()=>{const m=r.querySelector('.m');m.removeAttribute('style');m.textContent='';let i=0;const tick=()=>{m.textContent=t.slice(0,i+=3);chat.scrollTop=chat.scrollHeight;i<t.length?setTimeout(tick,RM?0:16):cb&&cb()};tick()},RM?0:700)};
+let more=false;const renderChips=()=>{chips.innerHTML=QA.slice(0,more?QA.length:4).map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join('')+(more?'':'<button data-more>Más preguntas +</button>')+'<button data-porta>Portarme ahora →</button><button data-rec>Recargar</button>'+`<button data-wa>Seguir en WhatsApp →</button>`};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;
+ if(b.hasAttribute('data-wa')){location.href=WA;return}
+ if(b.hasAttribute('data-more')){more=true;renderChips();return}
+ if(b.hasAttribute('data-rec')){window.YaubRecarga&&YaubRecarga.open({});return}
+ const [q,a]=QA[+b.dataset.i];busy=true;add('u',q);say(a,()=>busy=false)});
+renderChips();
+once(chat,()=>say('¡Hola! Soy Yaubie 👋 Pregúntame lo que quieras de Yaub Móvil.'),.3);
+
+/* porta modal */
+const pm=$('#pm'),pf=$('#pf'),pok=$('#pok');let sim='esim',have='no',lastFocus=null;
+const segInit=(id,cb)=>{const g=$('#'+id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);pill(g);cb(b.dataset.v)})};
+const simUI=()=>{$('#psimbox').hidden=sim!=='sim';$('#piccw').hidden=have!=='si';$('#paddrw').hidden=have==='si';
+ $('#ptip').textContent=sim==='esim'?'Con eSIM, esa misma noche te llega tu QR: escanéalo antes de dormir y al despertar ya jala. Mejor de lunes a jueves antes de las 4 pm.':(have==='si'?'Con tu NIP y el ICC de tu SIM, Yaubie la activa. Mejor de lunes a jueves antes de las 4 pm.':'Te mandamos tu SIM; cuando la tengas, Yaubie te pide el ICC y la activa.');
+ requestAnimationFrame(()=>{pill($('#psim'));pill($('#phave'))})};
+segInit('psim',v=>{sim=v;simUI()});segInit('phave',v=>{have=v;simUI()});
+const openPM=plan=>{lastFocus=document.activeElement;pm.hidden=false;pf.hidden=false;pok.hidden=true;$('#perr').textContent='';
+ if(plan)$('#pplan').value=plan;$('#ppay').value=pay;document.body.style.overflow='hidden';simUI();setTimeout(()=>$('#pn').focus(),50)};
+const closePM=()=>{pm.hidden=true;document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-porta]');if(b){e.preventDefault();e.stopPropagation();openPM(b.dataset.plan)}
+ if(e.target.closest('[data-close]'))closePM()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)closePM()});
+pf.addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value.trim(),err=$('#perr');
+ const n=v('pn').replace(/\D/g,''),nip=v('pnip').replace(/\D/g,''),icc=v('picc').replace(/\D/g,'');
+ if(n.length!==10)return err.textContent='El número debe tener 10 dígitos.';
+ if(nip.length!==4)return err.textContent='El NIP tiene 4 dígitos. Pídelo con un SMS al 051.';
+ if(!v('pname'))return err.textContent='Escribe tu nombre.';
+ if(sim==='sim'&&have==='si'&&!/^\d{19,20}$/.test(icc))return err.textContent='El ICC tiene 19 o 20 dígitos.';
+ if(sim==='sim'&&have==='no'&&v('paddr').length<10)return err.textContent='Escribe tu dirección completa con CP.';
+ const P={anual:'pago anual',nom:'por nómina',mes:'mensual'};
+ const lines=['Hola Yaubie, me quiero portar a Yaub Móvil.','Nombre: '+v('pname'),'Número a portar: '+n,'NIP: '+nip,'Plan: '+v('pplan')+' ('+P[v('ppay')]+')','Tipo: '+(sim==='esim'?'eSIM':'SIM física')];
+ if(sim==='sim')lines.push(have==='si'?'ICC: '+icc:'Envío a: '+v('paddr'));
+ $('#pwa').href=WA+'?text='+encodeURIComponent(lines.join('\n'));
+ $('#pokt').textContent=sim==='esim'?'Manda el mensaje y Yaubie inicia tu portabilidad. Esta noche te llega tu QR para escanearlo antes de dormir.':(have==='si'?'Manda el mensaje y Yaubie activa tu SIM con tu NIP y el ICC.':'Manda el mensaje y te enviamos tu SIM. Cuando llegue, Yaubie la activa.');
+ pf.hidden=true;pok.hidden=false;$('#pwa').focus()});
+
+
+/* GSAP choreography */
+if(G){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('#h1 .w>span',{yPercent:110,duration:1,ease:'expo.out',stagger:.09,delay:.1});
+ gsap.from('.hero .hi',{y:30,opacity:0,duration:.9,ease:'power3.out',stagger:.1,delay:.5});
+ gsap.from('.orb .yaubie',{scale:.4,opacity:0,duration:1.4,ease:'elastic.out(1,.6)',delay:.3});
+ gsap.from('.orb .fl',{scale:.6,opacity:0,y:30,duration:.8,ease:'back.out(1.8)',stagger:.15,delay:.9});
+ gsap.to('.orb',{yPercent:18,scale:.92,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.hero h1',{yPercent:-30,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ for(const el of $$('.rv'))gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+ const c13={v:1};gsap.to(c13,{v:13,ease:'none',scrollTrigger:{trigger:'#x13',start:'top 100%',end:'top 70%',scrub:true},onUpdate:()=>$('#x13').textContent=Math.round(c13.v)+'×'});
+ gsap.from('.final h2',{scale:.85,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'center center',scrub:true}});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
 </script>
-
-<!-- defer => corren después del script de arriba, así toman window.YAUB_WA_NUMBER. -->
-<!-- Pasarela de recarga (modal + liga de pago Conekta vía LikePhone). -->
+<!-- defer: corren después del script de arriba y toman window.YAUB_WA_NUMBER. -->
+<!-- Pasarela de recarga (Conekta vía LikePhone) y consultas de cobertura/IMEI (Supabase yaub-movil-landing). -->
 <script src="recarga.js" defer></script>
-<!-- Cobertura por CP y compatibilidad por IMEI, resueltas en la página. -->
 <script src="herramientas.js" defer></script>
-</body></html>
+</body>
+</html>
