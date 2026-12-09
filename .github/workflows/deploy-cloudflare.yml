@@ -1,0 +1,26 @@
+# Publica yaubmovil.mx en Cloudflare Workers (Worker "yaub-movil", ver wrangler.jsonc)
+# cada vez que algo entra a la rama de producción. También se puede correr a mano
+# desde la pestaña Actions ("Run workflow").
+# Requiere el secreto CLOUDFLARE_API_TOKEN en Settings → Secrets and variables → Actions
+# (token con permiso "Edit Cloudflare Workers" sobre la cuenta 5b949a34f95cacc109d59ae3b15ae13b).
+name: Deploy a Cloudflare
+
+on:
+  push:
+    branches: [claude/upload-yaub-mobile-CkPoG]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 5b949a34f95cacc109d59ae3b15ae13b
+          command: deploy
