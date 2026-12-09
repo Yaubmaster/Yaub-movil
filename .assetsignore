@@ -9,3 +9,4 @@ wrangler*.jsonc
 worker.js
 README.md
 BOLT_PROMPT.md
+.github
