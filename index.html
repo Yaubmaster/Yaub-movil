@@ -19,11 +19,12 @@
    PICTURE: Yaubie flotando al centro con anillos de señal, chats y los tres compas (Vale, Chuy, Paty) orbitando.
    COLOUR and TYPE: tinta #14141A de golpe, lima #C8F56A protagonista, lavanda para tarjetas; violeta solo burbuja de Yaubie; rojo solo tachados. Geist 900/800 + 300.
    LAYOUT: hero 100vh → marquee → historia fija (teléfono que contesta al scrollear) → compas → planes → calculadora → ahorro 13× → Pregúntale a Yaubie → empresas → herramientas → app → cierre. */
-:root{color-scheme:light;
+:root{color-scheme:only light;
 --lima:#C8F56A;--lima2:#B6E84E;--tinta:#14141A;--tinta2:#1D1D25;--lav:#F1EFF5;--gris:#5A5666;--vio:#7C3AED;--rojo:#E5484D;
---bg:light-dark(#FFFFFF,#0D0D11);--ink:light-dark(#14141A,#F4F3F7);--soft:light-dark(#5A5666,#A9A4B6);
---card:light-dark(#FFFFFF,#18181F);--panel:light-dark(#F1EFF5,#141419);--line:light-dark(#E4E1EA,#2A2A33)}
-:root[data-theme]{color-scheme:light}
+--bg:#FFFFFF;--ink:#14141A;--soft:#5A5666;
+--card:#FFFFFF;--panel:#F1EFF5;--line:#E4E1EA}
+:root,:root[data-theme]{color-scheme:only light!important}
+html,body{background:#FFFFFF}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -235,7 +236,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .pm-legal{font-size:12px;color:var(--soft);margin-top:12px;text-align:center}
 .pm-ok{text-align:center;padding:10px 0}.pm-ok p{color:var(--soft);margin-top:8px}
 /* widgets recarga.js / herramientas.js: mismas variables y piel Yaub */
-:root{--surface:var(--card);--ink-2:var(--soft);--ink-3:color-mix(in srgb,var(--soft) 70%,transparent);--cyan:light-dark(#14141A,#C8F56A);--cyan-b:var(--cyan);--font:Geist,system-ui,sans-serif}
+:root{--surface:var(--card);--ink-2:var(--soft);--ink-3:color-mix(in srgb,var(--soft) 70%,transparent);--cyan:#14141A;--cyan-b:var(--cyan);--font:Geist,system-ui,sans-serif}
 body .yr-pay{background:var(--lima)!important;color:var(--tinta)!important;box-shadow:0 10px 30px -10px color-mix(in srgb,var(--lima) 70%,transparent);border-radius:999px}
 body .yr-plan.is-sel{border-color:var(--lima);background:color-mix(in srgb,var(--lima) 14%,var(--bg))}
 body .yr-modal{border-radius:32px;font-family:Geist,system-ui,sans-serif}
